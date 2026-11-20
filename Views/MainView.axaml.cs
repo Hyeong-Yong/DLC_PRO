@@ -1,9 +1,9 @@
 using System.ComponentModel;
 using Avalonia.Controls;
-using DLC_PRO.Services;
-using DLC_PRO.ViewModels;
+using DLWC_Duo.Services;
+using DLWC_Duo.ViewModels;
 
-namespace DLC_PRO.Views {
+namespace DLWC_Duo.Views {
     public partial class MainView : UserControl {
         private LogService? _log;
 

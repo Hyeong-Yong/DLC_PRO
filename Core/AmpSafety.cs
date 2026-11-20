@@ -4,7 +4,7 @@ using System.Globalization;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace DLC_PRO.Core
+namespace DLWC_Duo.Core
 {
     /// <summary>증폭기(TA) 소프트웨어 안전 설정.</summary>
     public sealed class AmpSafetySettings
@@ -19,10 +19,17 @@ namespace DLC_PRO.Core
         public int RampIntervalMs = 200;
         /// <summary>이 값 이상 한 번에 올리면 확인창 (mA).</summary>
         public double ConfirmDeltaMa = 300;
-        /// <summary>seed 부족 감시 (증폭기 켜진 상태에서 seed가 기준 미만이면 증폭기 OFF).</summary>
+        /// <summary>안전 감시 (증폭기 켜진 상태에서 seed 부족, 마스터 OFF, 인터록 열림, TEC OFF, 온도 이상이면 증폭기 OFF).</summary>
         public bool WatchdogEnabled = true;
-        /// <summary>seed 부족이 이 시간 이상 지속되면 차단 (ms).</summary>
+        /// <summary>seed 부족·마스터 OFF·인터록·TEC OFF·값 확인 불가가 이 시간 이상 지속되면 차단 (ms).</summary>
         public int WatchdogDelayMs = 300;
+        /// <summary>
+        /// 증폭기 동작 중 온도 허용 편차 |temp-act − temp-set| (°C).
+        /// 동작 중에는 장비의 tc:ready를 쓰지 않는다 (ok-tolerance/ok-time 판정이라 정상 제어 중에도 false가 될 수 있음).
+        /// </summary>
+        public double AmpTempToleranceC = 2.0;
+        /// <summary>온도 편차가 허용값을 넘는 상태가 이 시간 이상 지속되면 차단 (ms).</summary>
+        public int AmpTempFaultDelayMs = 5000;
 
         /// <summary>파일/입력값 보정 (NaN, 음수, 0 스텝 방지).</summary>
         public void Sanitize()
@@ -36,14 +43,23 @@ namespace DLC_PRO.Core
             if (double.IsNaN(ConfirmDeltaMa) || ConfirmDeltaMa >= (double)decimal.MaxValue || ConfirmDeltaMa < 0) ConfirmDeltaMa = 300;
             if (WatchdogDelayMs < 50) WatchdogDelayMs = 50;
             if (WatchdogDelayMs > 10000) WatchdogDelayMs = 10000;
+            if (double.IsNaN(AmpTempToleranceC) || AmpTempToleranceC <= 0) AmpTempToleranceC = 2.0;
+            if (AmpTempToleranceC < 0.1) AmpTempToleranceC = 0.1;
+            if (AmpTempToleranceC > 20) AmpTempToleranceC = 20;
+            if (AmpTempFaultDelayMs < 100) AmpTempFaultDelayMs = 100;
+            if (AmpTempFaultDelayMs > 60000) AmpTempFaultDelayMs = 60000;
         }
     }
 
     /// <summary>
     /// TA 증폭기 보호 로직 (장비 자체 보호 기능에 더한 소프트웨어 인터록).
     /// 1) 증폭기 ON 전 조건 검사: 인터록 닫힘, 마스터 CC ON, seed 파워 ≥ 기준, 증폭기 TC ready
-    /// 2) ON은 낮은 전류에서 시작해 설정 전류까지 램프, 최대값 제한
-    /// 3) 감시: 증폭기 ON 중 seed 부족/값 확인 불가/마스터 OFF가 지속되면 즉시 증폭기 OFF
+    ///    (tc:ready는 새로 켤 때의 사전 검사에만 쓴다)
+    /// 2) ON은 낮은 전류에서 시작해 설정 전류까지 램프, 최대값 제한.
+    ///    ON 이후 램프 단계는 tc:ready 대신 TEC ON과 온도 편차(≤ AmpTempToleranceC)를 확인
+    /// 3) 감시: 증폭기 ON 중
+    ///    - seed 부족/값 확인 불가/마스터 OFF/인터록 열림/TEC OFF가 WatchdogDelayMs 이상 지속되면 증폭기 OFF
+    ///    - |temp-act − temp-set| > AmpTempToleranceC가 AmpTempFaultDelayMs 이상 지속되면 증폭기 OFF
     /// 4) 마스터 CC를 끄기 전 증폭기를 먼저 끔
     /// 안전 명령은 DlcDevice의 우선순위 큐로 보낸다.
     /// </summary>
@@ -51,7 +67,8 @@ namespace DLC_PRO.Core
     {
         private readonly DlcDevice _dev;
         private readonly Timer _timer;
-        private DateTime? _faultSince;
+        private DateTime? _faultSince;      // seed·마스터·인터록·TEC OFF·값 확인 불가
+        private DateTime? _tempFaultSince;  // 온도 편차 초과
 
         private int _tickBusy;          // Tick 중복 실행 방지 (Interlocked)
 
@@ -78,7 +95,7 @@ namespace DLC_PRO.Core
             Settings = settings ?? new AmpSafetySettings();
             Settings.Sanitize();
             _dev.WatchMany(100, P.AmpCcEnabled, P.AmpSeedPower, P.AmpCcCurrentSet, P.AmpCcCurrentAct);
-            _dev.WatchMany(500, P.AmpCcCurrentClip, P.AmpSeedPowerMin, P.AmpTcReady, P.DlCcEnabled, P.InterlockOpen, P.LaserType);
+            _dev.WatchMany(500, P.AmpCcCurrentClip, P.AmpSeedPowerMin, P.AmpTcReady, P.AmpTcEnabled, P.AmpTcTempSet, P.AmpTcTempAct, P.DlCcEnabled, P.InterlockOpen, P.LaserType);
             _timer = new Timer(Tick, null, 500, 100);
             _dev.ConnectionChanged += OnConnectionChanged;
         }
@@ -193,12 +210,12 @@ namespace DLC_PRO.Core
                 protectionStarted = enable || (ampOn && target > cur);
                 if (enable)
                 {
-                    await Run(c => { CheckLiveConditions(c); return 0; });
+                    await Run(c => { CheckEnableConditions(c); return 0; });
                     cur = Math.Min(target, StepMa);
                     await Write(P.AmpCcCurrentSet, Math.Round(cur, 3));
                     await Run(c =>
                     {
-                        CheckLiveConditions(c);
+                        CheckEnableConditions(c);
                         CheckOperation();
                         _dev.SetAndReadBack(c, P.AmpCcEnabled, true);
                         if (!c.GetBool(P.AmpCcEnabled)) throw new InvalidOperationException("증폭기 ON 확인 실패");
@@ -219,7 +236,7 @@ namespace DLC_PRO.Core
                     double next = Math.Min(target, cur + StepMa);
                     await Run(c =>
                     {
-                        CheckLiveConditions(c);
+                        CheckRunningConditions(c);
                         CheckCurrentLimit(c, target);
                         if (!c.GetBool(P.AmpCcEnabled)) throw new InvalidOperationException("증폭기가 꺼져 램프를 중단합니다.");
                         CheckOperation();
@@ -260,15 +277,50 @@ namespace DLC_PRO.Core
                 throw new InvalidOperationException("목표 전류가 최대 허용 전류를 초과하거나 제한값을 확인할 수 없습니다.");
         }
 
-        private void CheckLiveConditions(DecofClient c)
+        /// <summary>인터록·마스터·seed (증폭기 ON 전후 공통, 실패 시 예외).</summary>
+        private void CheckSupplyConditions(DecofClient c)
         {
             if (c.GetBool(P.InterlockOpen)) throw new InvalidOperationException("인터록이 열려 있습니다.");
             if (!c.GetBool(P.DlCcEnabled)) throw new InvalidOperationException("마스터 전류가 꺼져 있습니다.");
-            if (!c.GetBool(P.AmpTcReady)) throw new InvalidOperationException("증폭기 온도가 안정되지 않았습니다.");
             double min = Settings.MinSeedPowerMw > 0 ? Settings.MinSeedPowerMw : c.GetDouble(P.AmpSeedPowerMin);
             double seed = c.GetDouble(P.AmpSeedPower);
             if (!double.IsFinite(min) || min <= 0 || !double.IsFinite(seed) || seed < min)
                 throw new InvalidOperationException("seed 파워가 부족하거나 기준값을 확인할 수 없습니다.");
+        }
+
+        /// <summary>새로 켜기 직전 검사: 공통 조건 + 증폭기 TC ready.</summary>
+        private void CheckEnableConditions(DecofClient c)
+        {
+            CheckSupplyConditions(c);
+            if (!c.GetBool(P.AmpTcReady)) throw new InvalidOperationException("증폭기 온도가 안정되지 않았습니다.");
+        }
+
+        /// <summary>켜진 뒤 램프 단계 검사: 공통 조건 + TEC ON + 온도 편차 허용 범위 (tc:ready는 보지 않음).</summary>
+        private void CheckRunningConditions(DecofClient c)
+        {
+            CheckSupplyConditions(c);
+            CheckAmpTecOn(c);
+            string temp = AmpTemperatureFault(c);
+            if (temp != null) throw new InvalidOperationException(temp);
+        }
+
+        private static void CheckAmpTecOn(DecofClient c)
+        {
+            if (!c.GetBool(P.AmpTcEnabled)) throw new InvalidOperationException("증폭기 온도 제어(TEC)가 꺼져 있습니다.");
+        }
+
+        /// <summary>온도 편차가 허용값을 넘으면 사유, 아니면 null. 값을 확인할 수 없으면 예외.</summary>
+        private string AmpTemperatureFault(DecofClient c)
+        {
+            double set = c.GetDouble(P.AmpTcTempSet);
+            double act = c.GetDouble(P.AmpTcTempAct);
+            if (!double.IsFinite(set) || !double.IsFinite(act))
+                throw new InvalidOperationException("증폭기 온도 값을 확인할 수 없습니다.");
+            double dev = Math.Abs(act - set);
+            double tol = Settings.AmpTempToleranceC;
+            if (dev <= tol) return null;
+            return string.Format(CultureInfo.InvariantCulture,
+                "증폭기 온도 편차 {0:F2} °C > 허용 {1:F2} °C (실제 {2:F3} °C, 설정 {3:F3} °C)", dev, tol, act, set);
         }
 
         public void CancelRamp()
@@ -320,28 +372,48 @@ namespace DLC_PRO.Core
             long session = _dev.SessionVersion;
             try
             {
-                if (_watchSession != session) { _watchSession = session; _faultSince = null; _episodeReported = false; }
+                if (_watchSession != session) { _watchSession = session; _faultSince = null; _tempFaultSince = null; _episodeReported = false; }
                 if (_disposed || !MonitoringEnabled || !_dev.IsConnected || !Settings.WatchdogEnabled || AmplifierKnown == false)
-                { _faultSince = null; return; }
-                string reason = null;
+                { _faultSince = null; _tempFaultSince = null; return; }
+                string hardReason = null, tempReason = null;
+                bool ampOn = false;
                 try
                 {
                     // 모니터링은 값이 바뀔 때만 전송된다. 오래된 캐시를 안전 판단에 사용하지 않는다.
+                    // 동작 중에는 tc:ready를 보지 않는다: ok-tolerance/ok-time 판정이라 정상 제어 중에도 false가 될 수 있다.
                     await _dev.RunAsync(c =>
                     {
                         if (_disposed || _dev.SessionVersion != session) throw new OperationCanceledException();
                         if (!c.GetBool(P.AmpCcEnabled)) { _episodeReported = false; return 0; }
-                        CheckLiveConditions(c);
+                        ampOn = true;
+                        try { CheckSupplyConditions(c); CheckAmpTecOn(c); }
+                        catch (InvalidOperationException ex) { hardReason = "안전 상태 확인 실패: " + ex.Message; }
+                        tempReason = AmpTemperatureFault(c);
                         return 0;
                     });
                 }
                 catch (OperationCanceledException) { return; }
-                catch (Exception ex) { reason = "안전 상태 확인 실패: " + ex.Message; }
+                catch (Exception ex) { ampOn = true; hardReason = "안전 상태 확인 실패: " + ex.Message; }
                 if (_disposed || _dev.SessionVersion != session || !_dev.IsConnected) return;
-                if (reason == null) { _faultSince = null; return; }
-                if (_faultSince == null) { _faultSince = DateTime.UtcNow; return; }
-                if ((DateTime.UtcNow - _faultSince.Value).TotalMilliseconds < Settings.WatchdogDelayMs) return;
+                if (!ampOn) { _faultSince = null; _tempFaultSince = null; return; }
+                DateTime now = DateTime.UtcNow;
+                string reason = null;
+                if (hardReason == null) _faultSince = null;
+                else
+                {
+                    _faultSince ??= now;
+                    if ((now - _faultSince.Value).TotalMilliseconds >= Settings.WatchdogDelayMs) reason = hardReason;
+                }
+                if (tempReason == null) _tempFaultSince = null;
+                else
+                {
+                    _tempFaultSince ??= now;
+                    if ((now - _tempFaultSince.Value).TotalMilliseconds >= Settings.AmpTempFaultDelayMs)
+                        reason ??= tempReason + string.Format(CultureInfo.InvariantCulture, " 상태가 {0:F1} s 이상 지속되었습니다.", Settings.AmpTempFaultDelayMs / 1000.0);
+                }
+                if (reason == null) return;
                 _faultSince = null;
+                _tempFaultSince = null;
                 try
                 {
                     await AmpOffAsync();

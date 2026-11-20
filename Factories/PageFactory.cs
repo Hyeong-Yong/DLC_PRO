@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
-using DLC_PRO.Services;
-using DLC_PRO.ViewModels.Pages;
+using DLWC_Duo.Services;
+using DLWC_Duo.ViewModels.Pages;
 
-namespace DLC_PRO.Factories {
+namespace DLWC_Duo.Factories {
     /// <summary>페이지 ViewModel 생성기 (DI 컨테이너의 Func&lt;Type, PageViewModel&gt; 사용, BatchProcess3와 동일).</summary>
     public class PageFactory {
         private readonly Func<Type, PageViewModel> _factory;

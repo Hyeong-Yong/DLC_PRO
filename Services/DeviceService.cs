@@ -2,10 +2,10 @@ using System;
 using System.Collections.Concurrent;
 using System.Threading.Tasks;
 using Avalonia.Threading;
-using DLC_PRO.Core;
-using DLC_PRO.Models;
+using DLWC_Duo.Core;
+using DLWC_Duo.Models;
 
-namespace DLC_PRO.Services {
+namespace DLWC_Duo.Services {
     /// <summary>
     /// 장비(DLC pro) 접근의 단일 창구 (Model 계층 서비스, DI 싱글톤).
     /// - DlcDevice(통신) + AmpSafety(TA 안전 인터록) + AppSettings(설정)를 소유

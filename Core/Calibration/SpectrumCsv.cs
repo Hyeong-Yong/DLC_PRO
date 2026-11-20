@@ -5,7 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 
-namespace DLC_PRO.Core.Calibration {
+namespace DLWC_Duo.Core.Calibration {
     /// <summary>불러온 스캔 데이터 (x = 피에조 전압 V).</summary>
     public sealed class SpectrumData {
         public double[] X { get; init; } = Array.Empty<double>();

@@ -1,7 +1,7 @@
 using System;
 using System.Runtime.InteropServices;
 
-namespace DLC_PRO.Core.Wlm {
+namespace DLWC_Duo.Core.Wlm {
     /// <summary>
     /// 실제 HighFinesse wlmData.dll 호출 (P/Invoke).
     /// - wlmData.dll은 WLM 설치 시 Windows\System32에 설치된 64비트 DLL을 사용한다 (서버 프로그램과 버전이 같아야 함).

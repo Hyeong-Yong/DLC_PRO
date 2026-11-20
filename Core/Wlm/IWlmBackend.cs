@@ -1,6 +1,6 @@
 using System;
 
-namespace DLC_PRO.Core.Wlm {
+namespace DLWC_Duo.Core.Wlm {
     /// <summary>
     /// wlmData.dll 호출 추상화. 실제 구현(<see cref="WlmNativeBackend"/>)과 시뮬레이터(<see cref="WlmSimulatedBackend"/>)가 있다.
     /// 모든 메서드는 WavemeterService의 작업 스레드 하나에서만 호출된다 (콜백은 DLL 스레드).

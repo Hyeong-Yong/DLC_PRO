@@ -1,4 +1,4 @@
-namespace DLC_PRO.Core.Wlm {
+namespace DLWC_Duo.Core.Wlm {
     /// <summary>
     /// HighFinesse wlmData.dll 상수 (Projects/Headers/C/wlmData.h, 매뉴얼 4.1.4에서 필요한 것만 발췌).
     /// </summary>

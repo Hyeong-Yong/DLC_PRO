@@ -2,13 +2,13 @@ using System;
 using System.Diagnostics.CodeAnalysis;
 using Avalonia.Controls;
 using Avalonia.Controls.Templates;
-using DLC_PRO.ViewModels.Dialogs;
-using DLC_PRO.ViewModels.Pages;
+using DLWC_Duo.ViewModels.Dialogs;
+using DLWC_Duo.ViewModels.Pages;
 
-namespace DLC_PRO {
+namespace DLWC_Duo {
     /// <summary>
     /// ViewModel → View 자동 연결 (BatchProcess3와 동일한 규칙).
-    /// DLC_PRO.ViewModels.Pages.LaserPageViewModel → DLC_PRO.Views.Pages.LaserPageView
+    /// DLWC_Duo.ViewModels.Pages.LaserPageViewModel → DLWC_Duo.Views.Pages.LaserPageView
     /// </summary>
     [RequiresUnreferencedCode(
         "Default implementation of ViewLocator involves reflection which may be trimmed away.",

@@ -1,7 +1,7 @@
 using System;
 using System.Globalization;
 
-namespace DLC_PRO.Core.Wlm {
+namespace DLWC_Duo.Core.Wlm {
     /// <summary>WLM 결과 단위 (Result unit), 오류 값 해석, 표시 형식.</summary>
     public static class WlmUnits {
         public const double SpeedOfLight = 299792.458;      // nm·THz

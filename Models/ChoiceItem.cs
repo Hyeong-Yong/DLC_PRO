@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Globalization;
-using DLC_PRO.Core;
+using DLWC_Duo.Core;
 
-namespace DLC_PRO.Models {
+namespace DLWC_Duo.Models {
     /// <summary>콤보박스 항목 (정수 ID + 표시 문자열).</summary>
     public sealed class ChoiceItem {
         public ChoiceItem(int id, string text) {

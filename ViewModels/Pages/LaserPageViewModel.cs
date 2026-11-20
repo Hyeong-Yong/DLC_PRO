@@ -3,14 +3,14 @@ using System.Globalization;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using DLC_PRO.Core;
-using DLC_PRO.Data;
-using DLC_PRO.Models;
-using DLC_PRO.Services;
-using DLC_PRO.ViewModels.Dialogs;
-using DLC_PRO.ViewModels.Params;
+using DLWC_Duo.Core;
+using DLWC_Duo.Data;
+using DLWC_Duo.Models;
+using DLWC_Duo.Services;
+using DLWC_Duo.ViewModels.Dialogs;
+using DLWC_Duo.ViewModels.Params;
 
-namespace DLC_PRO.ViewModels.Pages {
+namespace DLWC_Duo.ViewModels.Pages {
     /// <summary>
     /// Laser 페이지 — TOPAS의 Laser Control 화면.
     /// 마스터(CC/TC/PC/SC) + 증폭기(CC/TC) + 파워 + 소프트웨어 안전 인터록.
@@ -157,11 +157,13 @@ namespace DLC_PRO.ViewModels.Pages {
             AmpSafetySettings s = Dev.Safety.Settings;
             double max = Dev.Safety.EffectiveMaxCurrent;
             SafetyInfo = string.Format(CultureInfo.InvariantCulture,
-                "최소 seed 파워: {0:F2} mW\n최대 증폭기 전류: {1}\n램프: {2:F0} mA / {3} ms, 확인창 ≥ {4:F0} mA\nseed 감시(Watchdog): {5}",
+                "최소 seed 파워: {0:F2} mW\n최대 증폭기 전류: {1}\n램프: {2:F0} mA / {3} ms, 확인창 ≥ {4:F0} mA\n안전 감시(Watchdog): {5}",
                 Dev.Safety.EffectiveMinSeed,
                 double.IsNaN(max) ? "(알 수 없음 — 전류 상승 차단)" : max.ToString("F0", CultureInfo.InvariantCulture) + " mA",
                 s.RampStepMa, s.RampIntervalMs, s.ConfirmDeltaMa,
-                s.WatchdogEnabled ? "ON (" + s.WatchdogDelayMs + " ms)" : "OFF");
+                s.WatchdogEnabled
+                    ? string.Format(CultureInfo.InvariantCulture, "ON ({0} ms) · 온도 ±{1:0.0#} °C / {2:0.#} s", s.WatchdogDelayMs, s.AmpTempToleranceC, s.AmpTempFaultDelayMs / 1000.0)
+                    : "OFF");
             if (!Dev.Safety.Ramping && RampText.StartsWith("램프 중", StringComparison.Ordinal)) RampText = "";
         }
 

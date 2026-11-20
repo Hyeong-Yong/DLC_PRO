@@ -1,6 +1,6 @@
 using System;
 
-namespace DLC_PRO.Core;
+namespace DLWC_Duo.Core;
 
 public static class LaserAddress
 {

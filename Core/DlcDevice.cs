@@ -7,7 +7,7 @@ using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace DLC_PRO.Core
+namespace DLWC_Duo.Core
 {
     public enum ConnectionKind { Tcp, Serial }
 

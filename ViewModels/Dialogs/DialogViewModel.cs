@@ -1,7 +1,7 @@
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 
-namespace DLC_PRO.ViewModels.Dialogs {
+namespace DLWC_Duo.ViewModels.Dialogs {
     /// <summary>
     /// 메인 화면 위에 겹쳐 표시되는 대화상자의 기반 (BatchProcess3 DialogViewModel과 같은 구조).
     /// Show() → View가 IsDialogOpen을 보고 표시, Close() → WaitAsync() 완료.

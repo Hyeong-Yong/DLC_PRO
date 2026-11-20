@@ -4,11 +4,11 @@ using System.Collections.ObjectModel;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using DLC_PRO.Core;
-using DLC_PRO.Models;
-using DLC_PRO.Services;
+using DLWC_Duo.Core;
+using DLWC_Duo.Models;
+using DLWC_Duo.Services;
 
-namespace DLC_PRO.ViewModels.Params {
+namespace DLWC_Duo.ViewModels.Params {
     /// <summary>
     /// Enable 토글 버튼 (TOPAS의 "Enable ●", WinForms ParamToggle 대응).
     /// 상태를 모르면 누를 수 없고, 진행 중 작업(예: 증폭기 램프)이 있으면 끄기만 가능.

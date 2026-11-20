@@ -5,7 +5,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading;
 
-namespace DLC_PRO.Core
+namespace DLWC_Duo.Core
 {
     /// <summary>
     /// 모니터링 라인 (TCP 1999) 클라이언트 (Command Reference 2.4).

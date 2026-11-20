@@ -1,11 +1,11 @@
 using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.VisualTree;
-using DLC_PRO.Core.Calibration;
-using DLC_PRO.Services;
-using DLC_PRO.ViewModels;
-using DLC_PRO.ViewModels.Dialogs;
-using DLC_PRO.ViewModels.Pages;
+using DLWC_Duo.Core.Calibration;
+using DLWC_Duo.Services;
+using DLWC_Duo.ViewModels;
+using DLWC_Duo.ViewModels.Dialogs;
+using DLWC_Duo.ViewModels.Pages;
 using Microsoft.Extensions.DependencyInjection;
 
 // 데모 모드(가상 장비) + 레이저별 튜닝 계수 교정 UI 검증. 앱 안의 루프백 가상 DLC pro만 사용한다.
@@ -67,7 +67,7 @@ internal static class DemoModeTests
         await Task.Delay(1500);
         await RunClosingDialog(main, () => scan2.Calibration.UseCurrentScanCommand.ExecuteAsync(null));
         Check(scan2.Calibration.IsSuccess, "laser2 6P3/2→7S1/2 demo calibration: " + scan2.Calibration.ResultTitle);
-        Check(Math.Abs(DLC_PRO.Models.AppSettings.Load(1).Freq.CoefGHzPerV - 0.32961) < 0.0002 && DLC_PRO.Models.AppSettings.Load(2).Freq.CalibrationPreset == "cs-6p-7s", "coefficients saved per laser");
+        Check(Math.Abs(DLWC_Duo.Models.AppSettings.Load(1).Freq.CoefGHzPerV - 0.32961) < 0.0002 && DLWC_Duo.Models.AppSettings.Load(2).Freq.CalibrationPreset == "cs-6p-7s", "coefficients saved per laser");
 
         var disconnect = main.ToggleConnectCommand.ExecuteAsync(null);
         await WaitFor(() => main.IsDialogOpen);

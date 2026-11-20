@@ -3,7 +3,7 @@ using System;
 using System.IO.Ports;
 using System.Text;
 
-namespace DLC_PRO.Core
+namespace DLWC_Duo.Core
 {
     /// <summary>
     /// USB 연결 시 생성되는 가상 COM 포트 전송 (매뉴얼 4.3).

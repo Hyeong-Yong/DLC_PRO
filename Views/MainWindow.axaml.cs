@@ -1,7 +1,7 @@
 using Avalonia.Controls;
-using DLC_PRO.ViewModels;
+using DLWC_Duo.ViewModels;
 
-namespace DLC_PRO.Views {
+namespace DLWC_Duo.Views {
     public partial class MainWindow : Window {
         private bool _closeApproved;
         private bool _closePending;

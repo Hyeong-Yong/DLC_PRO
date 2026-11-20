@@ -2,7 +2,7 @@ using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
 
-namespace DLC_PRO.Views.Dialogs {
+namespace DLWC_Duo.Views.Dialogs {
     public partial class ConfirmDialogView : UserControl {
         public ConfirmDialogView() {
             InitializeComponent();

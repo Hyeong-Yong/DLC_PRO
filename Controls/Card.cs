@@ -1,7 +1,7 @@
 using Avalonia;
 using Avalonia.Controls.Primitives;
 
-namespace DLC_PRO.Controls {
+namespace DLWC_Duo.Controls {
     /// <summary>
     /// 제목 + (오른쪽 헤더 영역) + 내용으로 구성된 카드 패널.
     /// WinForms 버전의 ParamGroup(GroupBox)에 해당. 테마는 Controls/Card.axaml.

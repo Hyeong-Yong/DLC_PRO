@@ -3,11 +3,12 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Text;
-using DLC_PRO.Core;
+using DLWC_Duo.Core;
 
-namespace DLC_PRO.Models {
+namespace DLWC_Duo.Models {
     /// <summary>
-    /// 사용자 설정 (%AppData%\DLC_PRO\settings.ini).
+    /// 사용자 설정 (%AppData%\DLWC_Duo\settings.ini).
+    /// 이전 이름(DLWC_Duo, DLC_PRO)의 설정 폴더가 있으면 처음 실행할 때 설정 파일을 새 폴더로 복사한다(원본 유지).
     /// 처음 실행 시 기존 WinForms 버전(DlcProControl)의 설정 파일이 있으면 그것을 읽어온다.
     /// </summary>
     public sealed class AppSettings {
@@ -23,9 +24,56 @@ namespace DLC_PRO.Models {
         public AmpSafetySettings Safety = new AmpSafetySettings();
         public FrequencyAxisSettings Freq = new FrequencyAxisSettings();
 
+        /// <summary>설정 폴더 이름 (%AppData% 아래). 제품 이름 DLWC Duo.</summary>
+        public const string FolderName = "DLWC Duo";
+
+        /// <summary>이전 이름 시절의 설정 폴더 (먼저 찾은 것 하나만 사용). 처음 실행 시 설정을 옮겨 오는 데만 쓴다.</summary>
+        internal static readonly string[] PreviousFolderNames = { "DLWC_Duo", "DLC_PRO" };
+
         internal static string? FolderOverride;
-        public static string Folder => FolderOverride ??
-            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "DLC_PRO");
+        private static readonly object FolderMigrationLock = new object();
+        private static bool _folderMigrated;
+
+        public static string Folder {
+            get {
+                if (FolderOverride != null) return FolderOverride;
+                string appData = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
+                string folder = Path.Combine(appData, FolderName);
+                // 설정·로그를 처음 읽거나 쓰기 전에 한 번만 이전 폴더에서 복사한다 (다른 스레드는 복사가 끝날 때까지 대기).
+                lock (FolderMigrationLock) {
+                    if (!_folderMigrated) {
+                        _folderMigrated = true;
+                        foreach (string previous in PreviousFolderNames) {
+                            string old = Path.Combine(appData, previous);
+                            if (!Directory.Exists(old)) continue;
+                            MigrateFolder(old, folder);
+                            break;
+                        }
+                    }
+                }
+                return folder;
+            }
+        }
+
+        /// <summary>
+        /// 새 설정 폴더가 아직 없고 이전 폴더가 있으면 설정 파일(*.ini: 레이저별 안전·튜닝 계수, 통신, 파장계)을 복사한다.
+        /// 이전 폴더와 로그는 그대로 둔다. 복사에 실패해도 기본값으로 시작할 수 있으므로 예외는 무시한다.
+        /// </summary>
+        internal static bool MigrateFolder(string oldFolder, string newFolder) {
+            try {
+                if (Directory.Exists(newFolder) || !Directory.Exists(oldFolder)) return false;
+                string temp = newFolder + ".migrating";
+                if (Directory.Exists(temp)) Directory.Delete(temp, true);
+                Directory.CreateDirectory(temp);
+                foreach (string file in Directory.GetFiles(oldFolder, "*.ini"))
+                    File.Copy(file, Path.Combine(temp, Path.GetFileName(file)), false);
+                Directory.Move(temp, newFolder);   // 모두 복사된 경우에만 새 폴더가 생긴다
+                return true;
+            }
+            catch {
+                return false;
+            }
+        }
 
         public static string LogFolder => Path.Combine(Folder, "logs");
 
@@ -63,6 +111,8 @@ namespace DLC_PRO.Models {
                 s.Safety.ConfirmDeltaMa = Num(kv, "Safety.ConfirmDeltaMa", s.Safety.ConfirmDeltaMa);
                 s.Safety.WatchdogEnabled = Str(kv, "Safety.WatchdogEnabled", "true") == "true";
                 s.Safety.WatchdogDelayMs = (int)Num(kv, "Safety.WatchdogDelayMs", s.Safety.WatchdogDelayMs);
+                s.Safety.AmpTempToleranceC = Num(kv, "Safety.AmpTempToleranceC", s.Safety.AmpTempToleranceC);
+                s.Safety.AmpTempFaultDelayMs = (int)Num(kv, "Safety.AmpTempFaultDelayMs", s.Safety.AmpTempFaultDelayMs);
                 s.Freq.ShowFrequency = Str(kv, "Freq.ShowFrequency", "false") == "true";
                 s.Freq.CoefGHzPerV = Num(kv, "Freq.CoefGHzPerV", s.Freq.CoefGHzPerV);
                 s.Freq.UseCustomZero = Str(kv, "Freq.UseCustomZero", "false") == "true";
@@ -92,7 +142,7 @@ namespace DLC_PRO.Models {
                 Directory.CreateDirectory(Folder);
                 CultureInfo inv = CultureInfo.InvariantCulture;
                 StringBuilder sb = new StringBuilder();
-                sb.AppendLine("# DLC_PRO (Avalonia) settings");
+                sb.AppendLine("# DLWC Duo settings");
                 sb.AppendLine("Host=" + Host);
                 sb.AppendLine("CmdPort=" + CmdPort.ToString(inv));
                 sb.AppendLine("MonPort=" + MonPort.ToString(inv));
@@ -108,6 +158,8 @@ namespace DLC_PRO.Models {
                 sb.AppendLine("Safety.ConfirmDeltaMa=" + Safety.ConfirmDeltaMa.ToString(inv));
                 sb.AppendLine("Safety.WatchdogEnabled=" + B(Safety.WatchdogEnabled));
                 sb.AppendLine("Safety.WatchdogDelayMs=" + Safety.WatchdogDelayMs.ToString(inv));
+                sb.AppendLine("Safety.AmpTempToleranceC=" + Safety.AmpTempToleranceC.ToString(inv));
+                sb.AppendLine("Safety.AmpTempFaultDelayMs=" + Safety.AmpTempFaultDelayMs.ToString(inv));
                 sb.AppendLine("Freq.ShowFrequency=" + B(Freq.ShowFrequency));
                 sb.AppendLine("Freq.CoefGHzPerV=" + Freq.CoefGHzPerV.ToString("R", inv));
                 sb.AppendLine("Freq.UseCustomZero=" + B(Freq.UseCustomZero));

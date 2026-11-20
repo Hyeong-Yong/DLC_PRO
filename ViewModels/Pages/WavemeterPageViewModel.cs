@@ -5,16 +5,16 @@ using System.Globalization;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using DLC_PRO.Core.Wlm;
-using DLC_PRO.Data;
-using DLC_PRO.Interfaces;
-using DLC_PRO.Models;
-using DLC_PRO.Models.Plot;
-using DLC_PRO.Services;
-using DLC_PRO.ViewModels.Dialogs;
-using DLC_PRO.ViewModels.Wavemeter;
+using DLWC_Duo.Core.Wlm;
+using DLWC_Duo.Data;
+using DLWC_Duo.Interfaces;
+using DLWC_Duo.Models;
+using DLWC_Duo.Models.Plot;
+using DLWC_Duo.Services;
+using DLWC_Duo.ViewModels.Dialogs;
+using DLWC_Duo.ViewModels.Wavemeter;
 
-namespace DLC_PRO.ViewModels.Pages {
+namespace DLWC_Duo.ViewModels.Pages {
     /// <summary>
     /// 파장계 페이지 — HighFinesse "Wavelength Meter WS/6 VisIR" 주 화면의 조작부를 옮긴 것.
     /// Result unit / Range / Pulse / Precision / Autocalibration / Exposure / Interval / Average / Start.

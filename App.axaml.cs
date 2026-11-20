@@ -4,15 +4,15 @@ using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 using Avalonia.Metadata;
-using DLC_PRO.Bootstrap;
-using DLC_PRO.Services;
-using DLC_PRO.ViewModels;
-using DLC_PRO.Views;
+using DLWC_Duo.Bootstrap;
+using DLWC_Duo.Services;
+using DLWC_Duo.ViewModels;
+using DLWC_Duo.Views;
 using Microsoft.Extensions.DependencyInjection;
 
-[assembly: XmlnsDefinition("https://github.com/avaloniaui", "DLC_PRO.Controls")]
+[assembly: XmlnsDefinition("https://github.com/avaloniaui", "DLWC_Duo.Controls")]
 
-namespace DLC_PRO {
+namespace DLWC_Duo {
     public partial class App : Application {
         private ServiceProvider? _services;
 

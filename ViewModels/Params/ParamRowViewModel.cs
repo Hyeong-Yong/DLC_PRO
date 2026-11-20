@@ -1,8 +1,8 @@
 using CommunityToolkit.Mvvm.ComponentModel;
-using DLC_PRO.Core;
-using DLC_PRO.Services;
+using DLWC_Duo.Core;
+using DLWC_Duo.Services;
 
-namespace DLC_PRO.ViewModels.Params {
+namespace DLWC_Duo.ViewModels.Params {
     /// <summary>
     /// 화면의 한 행(라벨 | 값 | 단위)을 나타내는 ViewModel의 기반.
     /// 페이지 ViewModel이 100 ms 주기로 <see cref="Refresh"/>를 호출해 장비 캐시 값을 화면 속성으로 옮긴다.

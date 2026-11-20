@@ -1,6 +1,6 @@
 using System;
 
-namespace DLC_PRO.Models {
+namespace DLWC_Duo.Models {
     /// <summary>로그 레벨 (화면 색 구분용).</summary>
     public enum LogLevel { Info, Warn, Error, Traffic }
 

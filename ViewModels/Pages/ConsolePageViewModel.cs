@@ -5,10 +5,10 @@ using System.Text;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using DLC_PRO.Data;
-using DLC_PRO.Services;
+using DLWC_Duo.Data;
+using DLWC_Duo.Services;
 
-namespace DLC_PRO.ViewModels.Pages {
+namespace DLWC_Duo.ViewModels.Pages {
     /// <summary>
     /// Console 페이지 — 읽기 전용 명령 콘솔. 단일 조회 표현식만 허용.
     /// 예: (param-ref 'laser1:dl:cc:current-act), (param-disp 'laser1:dl:lock)

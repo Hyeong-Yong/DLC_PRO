@@ -1,11 +1,11 @@
 using System;
 using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
-using DLC_PRO.Core;
-using DLC_PRO.Models;
-using DLC_PRO.Services;
+using DLWC_Duo.Core;
+using DLWC_Duo.Models;
+using DLWC_Duo.Services;
 
-namespace DLC_PRO.ViewModels.Params {
+namespace DLWC_Duo.ViewModels.Params {
     /// <summary>읽기 전용 표시 행 (라벨 | 값 | 단위).</summary>
     public abstract partial class ReadoutRowViewModel : ParamRowViewModel {
         protected ReadoutRowViewModel(DeviceService dev, string label, string? unit) : base(dev, label) {

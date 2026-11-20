@@ -3,7 +3,7 @@ using System.Linq;
 using ScottPlot;
 using SkiaSharp;
 
-namespace DLC_PRO.Controls;
+namespace DLWC_Duo.Controls;
 
 public static class PlotTypography
 {

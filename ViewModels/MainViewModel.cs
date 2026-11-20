@@ -5,17 +5,17 @@ using System.IO.Ports;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using DLC_PRO.Core;
-using DLC_PRO.Core.Demo;
-using DLC_PRO.Data;
-using DLC_PRO.Factories;
-using DLC_PRO.Interfaces;
-using DLC_PRO.Models;
-using DLC_PRO.Services;
-using DLC_PRO.ViewModels.Dialogs;
-using DLC_PRO.ViewModels.Pages;
+using DLWC_Duo.Core;
+using DLWC_Duo.Core.Demo;
+using DLWC_Duo.Data;
+using DLWC_Duo.Factories;
+using DLWC_Duo.Interfaces;
+using DLWC_Duo.Models;
+using DLWC_Duo.Services;
+using DLWC_Duo.ViewModels.Dialogs;
+using DLWC_Duo.ViewModels.Pages;
 
-namespace DLC_PRO.ViewModels {
+namespace DLWC_Duo.ViewModels {
     /// <summary>
     /// 메인 화면 ViewModel (BatchProcess3 MainViewModel 구조).
     /// - 사이드 메뉴 페이지 전환 (PageFactory)
@@ -382,7 +382,7 @@ namespace DLC_PRO.ViewModels {
         [ObservableProperty] private string _endpointText = "연결 안 됨";
         [ObservableProperty] private string _userLevelText = "UL -";
         [ObservableProperty] private string _messagesText = "";
-        [ObservableProperty] private string _windowTitle = "DLC pro Control";
+        [ObservableProperty] private string _windowTitle = "DLWC Duo";
         /// <summary>상단 바의 파장계 현재 값 (어느 페이지에서나 보이도록).</summary>
         [ObservableProperty] private string _wlmText = "";
         [ObservableProperty] private string _wlmToolTip = "";
@@ -418,7 +418,7 @@ namespace DLC_PRO.ViewModels {
             UserLevelText = "UL " + (con ? d.GetInt(P.UserLevel, -1).ToString() : "-");
             int nm = d.GetInt(P.MsgCountNew, 0);
             MessagesText = con && nm > 0 ? "새 시스템 메시지 " + nm + "개" : "";
-            WindowTitle = (IsDemo ? "[DEMO] " : "") + "DLC pro Control · " + SelectedLaserText + (con ? " — " + (d.GetString(P.LaserType) ?? "") + " @ " + d.Endpoint : "");
+            WindowTitle = (IsDemo ? "[DEMO] " : "") + "DLWC Duo · " + SelectedLaserText + (con ? " — " + (d.GetString(P.LaserType) ?? "") + " @ " + d.Endpoint : "");
         }
 
         private void UpdateWavemeterReadout() {

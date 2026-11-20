@@ -1,11 +1,17 @@
-# DLC_PRO
+# DLWC Duo
 
-C# / Avalonia 기반 TOPTICA DLC pro 제어 프로그램 (.NET 10).
+**DLWC Duo** (Digital Laser & Wavemeter Controller) — TOPTICA DLC pro 레이저 컨트롤러와 HighFinesse WS/6 파장계를 함께 제어하는 C# / Avalonia 프로그램 (.NET 10).
+
+- 이름: DLC(Digital Laser Controller)에 Wavemeter를 더한 **DLWC**, 두 장비(레이저 컨트롤러 + 파장계)와 두 레이저(Laser 1·2)를 함께 다룬다는 뜻의 **Duo**. 이전 이름은 DLC_PRO입니다.
+- 솔루션 `DLWC Duo.slnx` · 프로젝트 `DLWC Duo.csproj` · 실행 파일 `DLWC Duo.exe` · 설정 폴더 `%AppData%\DLWC Duo`
+- 이전 이름의 설정 폴더(`%AppData%\DLC_PRO`)가 있으면 처음 실행할 때 설정 파일(*.ini)을 자동으로 복사합니다(원본 유지).
+- C# 네임스페이스에는 공백을 쓸 수 없어 코드에서는 `DLWC_Duo`를 씁니다.
+- 사용자 매뉴얼: [DLWC Duo 사용자매뉴얼.docx](<Docs/DLWC Duo 사용자매뉴얼.docx>)
 
 ## 실행
 
 ```powershell
-dotnet run --project DLC_PRO.csproj
+dotnet run --project "DLWC Duo.csproj"
 ```
 
 시작 화면은 하드웨어 상태 대시보드입니다. TCP/IP 주소를 입력하거나 **IP 장비 검색**을 이용해 연결합니다. USB는 COM 포트를 선택합니다. 연결 후 감지된 레이저 행을 클릭하면 해당 레이저의 제어 탭이 열립니다. 현재는 한 컨트롤러의 레이저 1·2를 지원합니다.
@@ -26,20 +32,20 @@ dotnet run --project DLC_PRO.csproj
 
 사이드 메뉴 **Wavemeter**에서 WLM 주 화면의 설정(Result unit, Range, Pulse, Precision, Exposure, Interval, Autocalibration, Average)을 조작합니다. **Start**를 누르면 측정을 시작하고 **WLM LongTerm graph** 창이 별도 창으로 열립니다. 레이저 제어 창과 나란히 파장이나 주파수 추세를 볼 수 있습니다. 상단 바에도 WLM 현재 값이 표시됩니다.
 
-WLM 프로그램(`Wavelength Meter WS/6 VisIR`)을 같은 PC에서 켜 둔 상태로 사용합니다. 통신은 설치된 `System32\wlmData.dll`로 합니다. 연결 해제나 앱 종료는 WLM 측정 상태를 바꾸지 않습니다. 실제 장비 없이 화면을 확인하려면 `dotnet run --project DLC_PRO.csproj -- --wlm-sim`을 실행합니다. 자세한 내용은 [파장계 연동](Docs/파장계_WLM_연동.md)을 참고하세요.
+WLM 프로그램(`Wavelength Meter WS/6 VisIR`)을 같은 PC에서 켜 둔 상태로 사용합니다. 통신은 설치된 `System32\wlmData.dll`로 합니다. 연결 해제나 앱 종료는 WLM 측정 상태를 바꾸지 않습니다. 실제 장비 없이 화면을 확인하려면 `dotnet run --project "DLWC Duo.csproj" -- --wlm-sim`을 실행합니다. 자세한 내용은 [파장계 연동](Docs/파장계_WLM_연동.md)을 참고하세요.
 
 ## 검증
 
 ```powershell
-dotnet build DLC_PRO.csproj -c Release
-dotnet run --project Tests/DLC_PRO.Tests.csproj
+dotnet build "DLWC Duo.csproj" -c Release
+dotnet run --project "Tests/DLWC Duo.Tests.csproj"
 ```
 
 테스트는 로컬 TCP/UDP 시뮬레이터와 Avalonia Headless를 사용합니다. 실제 장비에는 접속하지 않습니다. 파장계 테스트(`-- --ui`)는 WLM 시뮬레이터만 사용하며 실제 wlmData.dll을 호출하지 않습니다. UI 스크린샷은 `Tests/artifacts/`에 생성됩니다. Windows의 한글 글꼴(맑은 고딕)을 기준으로 표시를 검증했습니다.
 
 ## 작업 기록
 
-- [기존 작업 내용](Docs/DLC_PRO_작업내용.html)
+- [기존 작업 내용 (이전 이름 DLC_PRO 시절 기록)](Docs/DLC_PRO_작업내용.html)
 - [기존 안전성 검토](Docs/검토_수정_2026-09-29.md)
 - [연결 경고·다중 레이저·그래프 및 추가 버그 수정](Docs/업데이트_2026-09-30.md)
 - [파장계(WS/6) 연동 · LongTerm 창](Docs/파장계_WLM_연동.md)

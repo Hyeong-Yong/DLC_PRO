@@ -1,7 +1,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
-namespace DLC_PRO.ViewModels.Dialogs {
+namespace DLWC_Duo.ViewModels.Dialogs {
     /// <summary>
     /// 세 가지 선택 대화상자 (예: 종료 시 "그대로 두고 종료 / 증폭기 OFF 후 종료 / 취소").
     /// </summary>

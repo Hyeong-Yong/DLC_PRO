@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
 
-namespace DLC_PRO.Core
+namespace DLWC_Duo.Core
 {
     /// <summary>장비가 "Error: -n ..."을 반환했거나 통신 규약 위반 시 발생.</summary>
     public class DecofException : Exception

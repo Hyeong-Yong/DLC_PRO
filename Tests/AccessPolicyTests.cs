@@ -1,5 +1,5 @@
 using System.Text;
-using DLC_PRO.Core;
+using DLWC_Duo.Core;
 
 internal static class AccessPolicyTests
 {

@@ -1,6 +1,6 @@
 using System;
 
-namespace DLC_PRO.Models {
+namespace DLWC_Duo.Models {
     /// <summary>락 상태 변화 기록 (ReLock 페이지).</summary>
     public sealed class LockEvent {
         public LockEvent(DateTime time, string from, string to, string note, LockEventKind kind) {

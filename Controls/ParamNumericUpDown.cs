@@ -5,7 +5,7 @@ using Avalonia.Data;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 
-namespace DLC_PRO.Controls {
+namespace DLWC_Duo.Controls {
     /// <summary>
     /// 장비 파라미터 입력용 NumericUpDown.
     /// 기본 NumericUpDown은 글자를 칠 때마다 Value가 바뀌므로(예: "150" 입력 중 1 → 15 → 150),
@@ -40,7 +40,7 @@ namespace DLC_PRO.Controls {
         protected override Type StyleKeyOverride => typeof(NumericUpDown);
 
         public ParamNumericUpDown() {
-            // 스타일 선택자는 StyleKey(NumericUpDown)로 매칭되므로 클래스로 구분 (Styles/DlcPro.axaml의 NumericUpDown.param)
+            // 스타일 선택자는 StyleKey(NumericUpDown)로 매칭되므로 클래스로 구분 (Styles/DlwcDuo.axaml의 NumericUpDown.param)
             Classes.Add("param");
             // 휠 차단은 내부 ButtonSpinner보다 먼저 받아야 하므로 터널링 단계에서 처리
             AddHandler(PointerWheelChangedEvent, OnWheelTunnel, RoutingStrategies.Tunnel);

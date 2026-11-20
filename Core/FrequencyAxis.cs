@@ -2,7 +2,7 @@
 using System;
 using System.Globalization;
 
-namespace DLC_PRO.Core
+namespace DLWC_Duo.Core
 {
     /// <summary>
     /// 피에조 전압 → 상대 주파수(MHz) 변환 설정.

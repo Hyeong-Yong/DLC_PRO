@@ -4,11 +4,11 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Platform;
 using Avalonia.Platform.Storage;
-using DLC_PRO.Interfaces;
-using DLC_PRO.ViewModels.Wavemeter;
-using DLC_PRO.Views;
+using DLWC_Duo.Interfaces;
+using DLWC_Duo.ViewModels.Wavemeter;
+using DLWC_Duo.Views;
 
-namespace DLC_PRO.Services {
+namespace DLWC_Duo.Services {
     /// <summary>
     /// 보조 창 서비스. LongTerm 창은 메인 창과 독립된 최상위 창이다
     /// (소유 창을 지정하지 않으므로 메인 창 옆/다른 모니터에 자유롭게 배치하고 따로 최소화할 수 있다).

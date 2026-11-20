@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 
-namespace DLC_PRO.Core.Calibration {
+namespace DLWC_Duo.Core.Calibration {
     /// <summary>교정 판정 기준.</summary>
     public sealed class CalibrationOptions {
         /// <summary>현재(또는 예상) 튜닝 계수 [MHz/V, 부호 포함]. 탐색 범위의 중심. 0이면 328 MHz/V.</summary>

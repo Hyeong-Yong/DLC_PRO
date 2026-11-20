@@ -7,12 +7,12 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Platform.Storage;
 using Avalonia.Threading;
-using DLC_PRO.Models.Plot;
+using DLWC_Duo.Models.Plot;
 using ScottPlot;
 using ScottPlot.Avalonia;
 using SPColor = ScottPlot.Color;
 
-namespace DLC_PRO.Controls {
+namespace DLWC_Duo.Controls {
     /// <summary>
     /// ScottPlot(AvaPlot) 래퍼 컨트롤.
     /// - <see cref="Model"/>(PlotModel, ViewModel 소유)의 데이터를 그린다. Model.Invalidate() → 다시 그리기.

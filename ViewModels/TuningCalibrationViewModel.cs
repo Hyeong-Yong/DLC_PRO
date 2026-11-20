@@ -8,13 +8,13 @@ using System.Text;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using DLC_PRO.Core;
-using DLC_PRO.Core.Calibration;
-using DLC_PRO.Models.Plot;
-using DLC_PRO.Services;
-using DLC_PRO.ViewModels.Dialogs;
+using DLWC_Duo.Core;
+using DLWC_Duo.Core.Calibration;
+using DLWC_Duo.Models.Plot;
+using DLWC_Duo.Services;
+using DLWC_Duo.ViewModels.Dialogs;
 
-namespace DLC_PRO.ViewModels {
+namespace DLWC_Duo.ViewModels {
     /// <summary>
     /// 스캔 스펙트럼으로 피에조 튜닝 계수 교정 (Scan &amp; Lock → MHz 축 탭).
     /// 레이저마다 따로 존재하며(레이저별 DeviceService/설정), 성공하면 튜닝 계수 입력란에 넣고 설정 파일에 저장한다.

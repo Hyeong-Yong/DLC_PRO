@@ -2,9 +2,9 @@ using System;
 using System.Globalization;
 using Avalonia.Data.Converters;
 using Avalonia.Media;
-using DLC_PRO.Models;
+using DLWC_Duo.Models;
 
-namespace DLC_PRO.Converters {
+namespace DLWC_Duo.Converters {
     /// <summary>LedState → 표시등 브러시.</summary>
     public sealed class LedBrushConverter : IValueConverter {
         public static readonly LedBrushConverter Instance = new LedBrushConverter();

@@ -5,7 +5,7 @@ using System.Globalization;
 using System.IO;
 using System.Text;
 
-namespace DLC_PRO.Core
+namespace DLWC_Duo.Core
 {
     /// <summary>레코더(또는 와이드스캔) 기록 데이터.</summary>
     public sealed class RecorderData

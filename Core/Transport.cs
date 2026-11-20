@@ -4,7 +4,7 @@ using System.IO;
 using System.Net.Sockets;
 using System.Text;
 
-namespace DLC_PRO.Core
+namespace DLWC_Duo.Core
 {
     /// <summary>
     /// DLC pro와 바이트 스트림을 주고받는 통신 수단 (TCP 또는 USB 가상 COM 포트).

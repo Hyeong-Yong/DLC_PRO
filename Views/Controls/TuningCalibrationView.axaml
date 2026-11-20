@@ -2,10 +2,10 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:vm="using:DLC_PRO.ViewModels"
-             xmlns:cal="using:DLC_PRO.Core.Calibration"
+             xmlns:vm="using:DLWC_Duo.ViewModels"
+             xmlns:cal="using:DLWC_Duo.Core.Calibration"
              mc:Ignorable="d" d:DesignWidth="440" d:DesignHeight="700"
-             x:Class="DLC_PRO.Views.Controls.TuningCalibrationView"
+             x:Class="DLWC_Duo.Views.Controls.TuningCalibrationView"
              x:DataType="vm:TuningCalibrationViewModel">
     <!-- 스캔 스펙트럼으로 튜닝 계수 교정 (레이저별) -->
     <Card Header="{Binding LaserTitle}" IconText="&#xe1d6;">

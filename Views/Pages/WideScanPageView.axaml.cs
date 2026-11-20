@@ -1,6 +1,6 @@
 using Avalonia.Controls;
 
-namespace DLC_PRO.Views.Pages {
+namespace DLWC_Duo.Views.Pages {
     public partial class WideScanPageView : UserControl {
         public WideScanPageView() {
             InitializeComponent();

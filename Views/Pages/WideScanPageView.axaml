@@ -2,12 +2,12 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:pages="using:DLC_PRO.ViewModels.Pages"
-             xmlns:vm="using:DLC_PRO.ViewModels"
-             xmlns:m="using:DLC_PRO.Models"
-             xmlns:conv="using:DLC_PRO.Converters"
+             xmlns:pages="using:DLWC_Duo.ViewModels.Pages"
+             xmlns:vm="using:DLWC_Duo.ViewModels"
+             xmlns:m="using:DLWC_Duo.Models"
+             xmlns:conv="using:DLWC_Duo.Converters"
              mc:Ignorable="d" d:DesignWidth="1200" d:DesignHeight="800"
-             x:Class="DLC_PRO.Views.Pages.WideScanPageView"
+             x:Class="DLWC_Duo.Views.Pages.WideScanPageView"
              x:DataType="pages:WideScanPageViewModel"
              Foreground="{DynamicResource PrimaryForeground}">
     <Grid RowDefinitions="Auto, *" ColumnDefinitions="470, *">

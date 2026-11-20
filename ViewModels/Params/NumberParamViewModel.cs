@@ -3,9 +3,9 @@ using System.Globalization;
 using System.Threading.Tasks;
 using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
-using DLC_PRO.Services;
+using DLWC_Duo.Services;
 
-namespace DLC_PRO.ViewModels.Params {
+namespace DLWC_Duo.ViewModels.Params {
     /// <summary>
     /// 숫자 입력 행 (WinForms ParamNumeric 대응).
     /// View: ParamNumericUpDown.CommittedValue ⇄ <see cref="Value"/> (확정된 값만 들어옴).

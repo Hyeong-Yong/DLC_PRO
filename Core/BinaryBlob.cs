@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
 
-namespace DLC_PRO.Core
+namespace DLWC_Duo.Core
 {
     /// <summary>락 포인트 후보 (Command Reference 4.2.4): x, y (float) + 타입 (1 byte).</summary>
     public struct LockCandidate

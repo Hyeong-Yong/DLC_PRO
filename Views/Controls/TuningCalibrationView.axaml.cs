@@ -1,6 +1,6 @@
 using Avalonia.Controls;
 
-namespace DLC_PRO.Views.Controls {
+namespace DLWC_Duo.Views.Controls {
     public partial class TuningCalibrationView : UserControl {
         public TuningCalibrationView() {
             InitializeComponent();

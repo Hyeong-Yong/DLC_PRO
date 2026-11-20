@@ -1,12 +1,12 @@
 using Avalonia.Controls;
 using Avalonia.Headless;
-using DLC_PRO.Core.Wlm;
-using DLC_PRO.Interfaces;
-using DLC_PRO.Models;
-using DLC_PRO.Services;
-using DLC_PRO.ViewModels;
-using DLC_PRO.ViewModels.Pages;
-using DLC_PRO.ViewModels.Wavemeter;
+using DLWC_Duo.Core.Wlm;
+using DLWC_Duo.Interfaces;
+using DLWC_Duo.Models;
+using DLWC_Duo.Services;
+using DLWC_Duo.ViewModels;
+using DLWC_Duo.ViewModels.Pages;
+using DLWC_Duo.ViewModels.Wavemeter;
 using Microsoft.Extensions.DependencyInjection;
 
 // 파장계(WLM) 기능 검증. 실제 wlmData.dll/WLM 프로그램은 절대 호출하지 않고 시뮬레이터 백엔드만 사용한다

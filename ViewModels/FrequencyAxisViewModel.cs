@@ -2,10 +2,10 @@ using System;
 using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using DLC_PRO.Core;
-using DLC_PRO.Services;
+using DLWC_Duo.Core;
+using DLWC_Duo.Services;
 
-namespace DLC_PRO.ViewModels {
+namespace DLWC_Duo.ViewModels {
     /// <summary>
     /// "주파수 축 (Piezo V → 상대 주파수 MHz)" 설정 패널 (WinForms FrequencyAxisGroup 대응).
     /// Scan &amp; Lock / Wide Scan 페이지가 각자 인스턴스를 가지며, 설정(AppSettings.Freq)은 공유한다.

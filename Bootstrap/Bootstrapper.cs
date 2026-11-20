@@ -1,14 +1,14 @@
 using System;
-using DLC_PRO.Factories;
-using DLC_PRO.Interfaces;
-using DLC_PRO.Services;
-using DLC_PRO.ViewModels;
-using DLC_PRO.ViewModels.Dialogs;
-using DLC_PRO.ViewModels.Pages;
-using DLC_PRO.ViewModels.Wavemeter;
+using DLWC_Duo.Factories;
+using DLWC_Duo.Interfaces;
+using DLWC_Duo.Services;
+using DLWC_Duo.ViewModels;
+using DLWC_Duo.ViewModels.Dialogs;
+using DLWC_Duo.ViewModels.Pages;
+using DLWC_Duo.ViewModels.Wavemeter;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace DLC_PRO.Bootstrap {
+namespace DLWC_Duo.Bootstrap {
     /// <summary>DI 등록 (BatchProcess3 Bootstrapper와 같은 구조).</summary>
     public static class Bootstrapper {
         public static void RegisterCommonServices(IServiceCollection collection) {

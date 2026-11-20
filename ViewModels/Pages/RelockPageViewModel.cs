@@ -6,13 +6,13 @@ using System.Text;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using DLC_PRO.Core;
-using DLC_PRO.Data;
-using DLC_PRO.Models;
-using DLC_PRO.Services;
-using DLC_PRO.ViewModels.Params;
+using DLWC_Duo.Core;
+using DLWC_Duo.Data;
+using DLWC_Duo.Models;
+using DLWC_Duo.Services;
+using DLWC_Duo.ViewModels.Params;
 
-namespace DLC_PRO.ViewModels.Pages {
+namespace DLWC_Duo.ViewModels.Pages {
     /// <summary>
     /// ReLock 페이지 — 자동 재잠금(ReLock), 락 윈도우(out-of-lock 감지), PID 리셋 + 락 이벤트 기록.
     /// 이벤트 기록은 페이지가 보이지 않아도 계속된다 (OnTick).

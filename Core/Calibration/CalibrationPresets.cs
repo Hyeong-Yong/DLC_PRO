@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace DLC_PRO.Core.Calibration {
+namespace DLWC_Duo.Core.Calibration {
     /// <summary>분광선 하나 (기준선 대비 주파수 차이, MHz).</summary>
     public sealed record CalibrationLine(string Name, double OffsetMHz);
 

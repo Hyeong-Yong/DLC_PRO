@@ -3,13 +3,13 @@ using System.Globalization;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using DLC_PRO.Core;
-using DLC_PRO.Data;
-using DLC_PRO.Models.Plot;
-using DLC_PRO.Services;
-using DLC_PRO.ViewModels.Params;
+using DLWC_Duo.Core;
+using DLWC_Duo.Data;
+using DLWC_Duo.Models.Plot;
+using DLWC_Duo.Services;
+using DLWC_Duo.ViewModels.Params;
 
-namespace DLC_PRO.ViewModels.Pages {
+namespace DLWC_Duo.ViewModels.Pages {
     /// <summary>Recorder 페이지 — 실시간 데이터 수집 (최대 ~200 kHz, 3채널) 설정/실행/읽기/저장.</summary>
     public partial class RecorderPageViewModel : PageViewModel {
         private readonly DialogService _dialogs;

@@ -8,9 +8,9 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
-using DLC_PRO.Core.Calibration;
+using DLWC_Duo.Core.Calibration;
 
-namespace DLC_PRO.Core.Demo
+namespace DLWC_Duo.Core.Demo
 {
     /// <summary>
     /// 데모 모드: 레이저 2대가 달린 가상 DLC pro (하드웨어 없이 제어 UI 확인·개발용).

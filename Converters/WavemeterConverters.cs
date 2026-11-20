@@ -3,7 +3,7 @@ using System.Globalization;
 using Avalonia.Data;
 using Avalonia.Data.Converters;
 
-namespace DLC_PRO.Converters {
+namespace DLWC_Duo.Converters {
     /// <summary>
     /// 정수 값 == ConverterParameter → true (RadioButton 그룹을 정수 속성 하나에 바인딩).
     /// 되돌릴 때는 체크된 버튼의 값만 쓴다 (해제되는 버튼은 무시).

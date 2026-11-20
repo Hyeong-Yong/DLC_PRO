@@ -1,5 +1,5 @@
 #nullable disable
-namespace DLC_PRO.Core
+namespace DLWC_Duo.Core
 {
     /// <summary>
     /// DLC pro 파라미터/명령 이름 (DLCpro Command Reference, Firmware 3.5.1 기준).

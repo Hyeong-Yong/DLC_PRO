@@ -13,7 +13,7 @@
         </Border>
     </Design.PreviewWith>
 
-    <!-- DLC_PRO 전용 스타일 (색/간격은 BatchProcess3 디자인 토큰 사용) -->
+    <!-- DLWC_Duo 전용 스타일 (색/간격은 BatchProcess3 디자인 토큰 사용) -->
 
     <!-- 페이지 헤더 -->
     <Style Selector="TextBlock.page-title">

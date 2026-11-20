@@ -6,10 +6,10 @@ using System.Threading;
 using System.Threading.Tasks;
 using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
-using DLC_PRO.Core.Wlm;
-using DLC_PRO.Models;
+using DLWC_Duo.Core.Wlm;
+using DLWC_Duo.Models;
 
-namespace DLC_PRO.Services {
+namespace DLWC_Duo.Services {
     /// <summary>
     /// HighFinesse 파장계(WS/6) 접근의 단일 창구 (DI 싱글톤, DLC pro 연결과 독립).
     /// - wlmData.dll 호출은 전용 작업 스레드 하나에서만 한다 (UI 멈춤 방지, 호출 직렬화).

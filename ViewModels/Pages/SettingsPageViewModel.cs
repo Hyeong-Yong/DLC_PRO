@@ -3,12 +3,12 @@ using System.Diagnostics;
 using System.Reflection;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using DLC_PRO.Core;
-using DLC_PRO.Data;
-using DLC_PRO.Models;
-using DLC_PRO.Services;
+using DLWC_Duo.Core;
+using DLWC_Duo.Data;
+using DLWC_Duo.Models;
+using DLWC_Duo.Services;
 
-namespace DLC_PRO.ViewModels.Pages {
+namespace DLWC_Duo.ViewModels.Pages {
     /// <summary>
     /// Settings 페이지 — TA 증폭기 소프트웨어 안전 설정, 통신 설정, 프로그램 정보.
     /// 안전 설정은 [적용 및 저장]을 눌러야 반영된다 (입력 중 값이 즉시 쓰이지 않도록).
@@ -41,6 +41,8 @@ namespace DLC_PRO.ViewModels.Pages {
         [ObservableProperty] private decimal? _confirmDeltaMa;
         [ObservableProperty] private bool _watchdogEnabled;
         [ObservableProperty] private decimal? _watchdogDelayMs;
+        [ObservableProperty] private decimal? _ampTempToleranceC;
+        [ObservableProperty] private decimal? _ampTempFaultDelayMs;
         [ObservableProperty] private bool _safetyDirty;
 
         partial void OnMinSeedPowerMwChanged(decimal? value) => SafetyDirty = true;
@@ -50,6 +52,8 @@ namespace DLC_PRO.ViewModels.Pages {
         partial void OnConfirmDeltaMaChanged(decimal? value) => SafetyDirty = true;
         partial void OnWatchdogEnabledChanged(bool value) => SafetyDirty = true;
         partial void OnWatchdogDelayMsChanged(decimal? value) => SafetyDirty = true;
+        partial void OnAmpTempToleranceCChanged(decimal? value) => SafetyDirty = true;
+        partial void OnAmpTempFaultDelayMsChanged(decimal? value) => SafetyDirty = true;
 
         private void LoadSafety() {
             AmpSafetySettings s = Dev.Settings.Safety;
@@ -60,6 +64,8 @@ namespace DLC_PRO.ViewModels.Pages {
             ConfirmDeltaMa = (decimal)s.ConfirmDeltaMa;
             WatchdogEnabled = s.WatchdogEnabled;
             WatchdogDelayMs = s.WatchdogDelayMs;
+            AmpTempToleranceC = (decimal)s.AmpTempToleranceC;
+            AmpTempFaultDelayMs = s.AmpTempFaultDelayMs;
             SafetyDirty = false;
         }
 
@@ -73,6 +79,8 @@ namespace DLC_PRO.ViewModels.Pages {
             s.ConfirmDeltaMa = (double)(ConfirmDeltaMa ?? 300);
             s.WatchdogEnabled = WatchdogEnabled;
             s.WatchdogDelayMs = (int)(WatchdogDelayMs ?? 300);
+            s.AmpTempToleranceC = (double)(AmpTempToleranceC ?? 2.0m);
+            s.AmpTempFaultDelayMs = (int)(AmpTempFaultDelayMs ?? 5000);
             s.Sanitize();
             Dev.SaveSettings();
             LoadSafety();   // Sanitize 결과를 화면에 반영

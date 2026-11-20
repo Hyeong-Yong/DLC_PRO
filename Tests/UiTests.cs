@@ -6,14 +6,14 @@ using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
-using DLC_PRO.Controls;
-using DLC_PRO.Core;
-using DLC_PRO.Models;
-using DLC_PRO.Services;
-using DLC_PRO.ViewModels;
-using DLC_PRO.ViewModels.Dialogs;
-using DLC_PRO.ViewModels.Pages;
-using DLC_PRO.Views;
+using DLWC_Duo.Controls;
+using DLWC_Duo.Core;
+using DLWC_Duo.Models;
+using DLWC_Duo.Services;
+using DLWC_Duo.ViewModels;
+using DLWC_Duo.ViewModels.Dialogs;
+using DLWC_Duo.ViewModels.Pages;
+using DLWC_Duo.Views;
 using Microsoft.Extensions.DependencyInjection;
 
 internal static class UiTests
@@ -32,10 +32,10 @@ internal static class UiTests
         var thread = new Thread(() => {
             using var stop = new CancellationTokenSource();
             try {
-                AppSettings.FolderOverride = Path.Combine(Path.GetTempPath(), "DLC_PRO-tests-" + Guid.NewGuid().ToString("N"));
+                AppSettings.FolderOverride = Path.Combine(Path.GetTempPath(), "DLWC_Duo-tests-" + Guid.NewGuid().ToString("N"));
                 Directory.CreateDirectory(AppSettings.FolderOverride);
                 File.WriteAllText(Path.Combine(AppSettings.FolderOverride, "settings.ini"), "Safety.WatchdogEnabled=false\nSafety.MinSeedPowerMw=1e100\nSafety.MaxAmpCurrentMa=1e100\nSafety.RampStepMa=1e100\nSafety.ConfirmDeltaMa=1e100\n");
-                AppBuilder.Configure<DLC_PRO.App>().UseSkia().UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false }).SetupWithoutStarting();
+                AppBuilder.Configure<DLWC_Duo.App>().UseSkia().UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false }).SetupWithoutStarting();
                 Dispatcher.UIThread.Post(async () => {
                     try { await RunOnUi(); finished.SetResult(); }
                     catch (Exception ex) { finished.SetException(ex); }
@@ -50,7 +50,7 @@ internal static class UiTests
     }
     private static async Task RunOnUi() {
         using var rig = new DualLaserRig();
-        var sp = (ServiceProvider)typeof(DLC_PRO.App).GetField("_services", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(Application.Current);
+        var sp = (ServiceProvider)typeof(DLWC_Duo.App).GetField("_services", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(Application.Current);
         var main = sp.GetRequiredService<MainViewModel>();
         var dev = sp.GetRequiredService<DeviceService>();
         var window = new Window { Width = 1440, Height = 950, Content = new MainView { DataContext = main } };

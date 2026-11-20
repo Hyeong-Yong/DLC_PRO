@@ -2,12 +2,12 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:vm="using:DLC_PRO.ViewModels"
-             xmlns:m="using:DLC_PRO.Models"
-             xmlns:core="using:DLC_PRO.Core"
-             xmlns:conv="using:DLC_PRO.Converters"
+             xmlns:vm="using:DLWC_Duo.ViewModels"
+             xmlns:m="using:DLWC_Duo.Models"
+             xmlns:core="using:DLWC_Duo.Core"
+             xmlns:conv="using:DLWC_Duo.Converters"
              mc:Ignorable="d" d:DesignWidth="1400" d:DesignHeight="860"
-             x:Class="DLC_PRO.Views.MainView"
+             x:Class="DLWC_Duo.Views.MainView"
              x:DataType="vm:MainViewModel"
              Foreground="{DynamicResource PrimaryForeground}">
 

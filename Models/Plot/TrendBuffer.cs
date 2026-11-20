@@ -1,6 +1,6 @@
 using System.Diagnostics;
 
-namespace DLC_PRO.Models.Plot {
+namespace DLWC_Duo.Models.Plot {
     /// <summary>시간-값 추세용 원형 버퍼 (Stabilization 페이지).</summary>
     public sealed class TrendBuffer {
         private readonly float[] _t, _v;

@@ -1,10 +1,10 @@
 using System.Collections.Generic;
-using DLC_PRO.Core;
-using DLC_PRO.Models;
-using DLC_PRO.Services;
-using DLC_PRO.ViewModels.Params;
+using DLWC_Duo.Core;
+using DLWC_Duo.Models;
+using DLWC_Duo.Services;
+using DLWC_Duo.ViewModels.Params;
 
-namespace DLC_PRO.ViewModels {
+namespace DLWC_Duo.ViewModels {
     /// <summary>락 모듈 PID1/PID2 설정 묶음 (Scan &amp; Lock 페이지의 PID 탭).</summary>
     public sealed class PidViewModel {
         public PidViewModel(DeviceService dev, int n) {

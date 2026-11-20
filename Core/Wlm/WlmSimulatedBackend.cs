@@ -1,7 +1,7 @@
 using System;
 using System.Threading;
 
-namespace DLC_PRO.Core.Wlm {
+namespace DLWC_Duo.Core.Wlm {
     /// <summary>
     /// WS/6 동작을 흉내 내는 시뮬레이터 (--wlm-sim 옵션, 테스트/화면 확인용).
     /// 실제 장비와 통신하지 않는다. 측정 중이면 노출 시간 간격으로 852.3595 nm 부근 값을 콜백으로 보낸다.

@@ -1,9 +1,9 @@
 using System.ComponentModel;
 using Avalonia.Controls;
 using Avalonia.Threading;
-using DLC_PRO.ViewModels.Pages;
+using DLWC_Duo.ViewModels.Pages;
 
-namespace DLC_PRO.Views.Pages {
+namespace DLWC_Duo.Views.Pages {
     public partial class ConsolePageView : UserControl {
         private ConsolePageViewModel? _vm;
 

@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
 
-namespace DLC_PRO.Core;
+namespace DLWC_Duo.Core;
 
 /// <summary>
 /// Application-wide, non-configurable protection for device limits and factory/calibration data.

@@ -1,7 +1,7 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:vm="using:DLC_PRO.ViewModels.Pages"
-             x:Class="DLC_PRO.Views.Pages.HardwarePageView"
+             xmlns:vm="using:DLWC_Duo.ViewModels.Pages"
+             x:Class="DLWC_Duo.Views.Pages.HardwarePageView"
              x:DataType="vm:HardwarePageViewModel">
   <ScrollViewer HorizontalScrollBarVisibility="Auto">
     <StackPanel Margin="28" Spacing="20">

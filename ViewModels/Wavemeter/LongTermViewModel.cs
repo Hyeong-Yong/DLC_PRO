@@ -7,12 +7,12 @@ using System.Threading.Tasks;
 using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using DLC_PRO.Core.Wlm;
-using DLC_PRO.Models;
-using DLC_PRO.Models.Plot;
-using DLC_PRO.Services;
+using DLWC_Duo.Core.Wlm;
+using DLWC_Duo.Models;
+using DLWC_Duo.Models.Plot;
+using DLWC_Duo.Services;
 
-namespace DLC_PRO.ViewModels.Wavemeter {
+namespace DLWC_Duo.ViewModels.Wavemeter {
     /// <summary>
     /// "WLM LongTerm graph" 창 ViewModel (HighFinesse LongTerm 프로그램 기능을 따름, 매뉴얼 3.4).
     /// - 가로축: 측정 번호 또는 시간, 페이지당 N개(초), Fixed = 오른쪽 끝에 닿으면 반 페이지씩 이동
@@ -452,7 +452,7 @@ namespace DLC_PRO.ViewModels.Wavemeter {
         public void SaveTsv(string path) {
             CultureInfo inv = CultureInfo.InvariantCulture;
             using StreamWriter w = new StreamWriter(path, false, new UTF8Encoding(false));
-            w.WriteLine("# DLC_PRO WLM LongTerm export");
+            w.WriteLine("# DLWC Duo WLM LongTerm export");
             w.WriteLine("# Device\t" + DeviceText);
             w.WriteLine("# Saved\t" + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss", inv));
             w.WriteLine("# Values <= 0 are WLM error codes (0 no value, -1 no signal, -2 bad signal, -3 underexposed, -4 overexposed)");

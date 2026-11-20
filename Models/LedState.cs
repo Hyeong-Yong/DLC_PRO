@@ -1,4 +1,4 @@
-namespace DLC_PRO.Models {
+namespace DLWC_Duo.Models {
     /// <summary>상태 표시등 색 (ViewModel은 상태만 정하고 실제 색은 View의 LedBrushConverter가 정한다).</summary>
     public enum LedState {
         /// <summary>꺼짐 / 알 수 없음</summary>

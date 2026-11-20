@@ -4,7 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:sp="clr-namespace:ScottPlot.Avalonia;assembly=ScottPlot.Avalonia"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-             x:Class="DLC_PRO.Controls.PlotView">
+             x:Class="DLWC_Duo.Controls.PlotView">
     <!-- ScottPlot 래퍼: 그리기/마우스 처리만 담당 (데이터는 ViewModel의 PlotModel) -->
     <Border Background="{DynamicResource CardBackground}"
             BorderBrush="{DynamicResource CardBorder}"

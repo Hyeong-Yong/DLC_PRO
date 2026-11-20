@@ -1,7 +1,7 @@
 #nullable disable
 using System.Collections.Generic;
 
-namespace DLC_PRO.Core
+namespace DLWC_Duo.Core
 {
     /// <summary>
     /// 신호 채널 ID 표 (Command Reference 부록 4.1 "Signal Channel IDs").

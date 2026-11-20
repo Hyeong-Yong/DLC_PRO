@@ -1,6 +1,6 @@
 // 통신 라이브러리(DlcPro.Core) 통합 테스트 — 먼저 DlcSim 시뮬레이터를 실행한 뒤 실행하세요.
 // 실행: dotnet run --project tools/SimTest   (실제 장비에는 절대 실행하지 마세요: 증폭기 전류를 바꿉니다)
-using System; using System.Threading; using DLC_PRO.Core;
+using System; using System.Threading; using DLWC_Duo.Core;
 class SyncProgress : IProgress<double> { readonly Action<double> a; public SyncProgress(Action<double> a){this.a=a;} public void Report(double v){a(v);} }
 class M{
  static int fails=0;

@@ -4,7 +4,7 @@ using System.Globalization;
 using System.IO;
 using System.Text;
 
-namespace DLC_PRO.Models {
+namespace DLWC_Duo.Models {
     /// <summary>파장계 측정 하나 (진공 파장 nm 또는 오류 값).</summary>
     public readonly record struct WlmSample(DateTime Time, double Seconds, int WlmTimestampMs, double VacuumNm);
 
@@ -38,7 +38,7 @@ namespace DLC_PRO.Models {
         public double AirRatio { get; init; }
     }
 
-    /// <summary>파장계 화면 설정 (%AppData%\DLC_PRO\wavemeter.ini).</summary>
+    /// <summary>파장계 화면 설정 (%AppData%\DLWC_Duo\wavemeter.ini).</summary>
     public sealed class WavemeterSettings {
         public bool OpenLongTermOnStart = true;
         public bool AutoConnect;
@@ -114,7 +114,7 @@ namespace DLC_PRO.Models {
                 Directory.CreateDirectory(AppSettings.Folder);
                 CultureInfo inv = CultureInfo.InvariantCulture;
                 StringBuilder b = new StringBuilder();
-                b.AppendLine("# DLC_PRO 파장계(WLM) 설정");
+                b.AppendLine("# DLWC Duo 파장계(WLM) 설정");
                 b.AppendLine("Version=2");
                 b.AppendLine("OpenLongTermOnStart=" + T(OpenLongTermOnStart));
                 b.AppendLine("AutoConnect=" + T(AutoConnect));

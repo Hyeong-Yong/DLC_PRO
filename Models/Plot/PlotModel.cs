@@ -4,7 +4,7 @@ using System.Globalization;
 using System.IO;
 using System.Text;
 
-namespace DLC_PRO.Models.Plot {
+namespace DLWC_Duo.Models.Plot {
     public enum PlotDash { Solid, Dash, Dot }
 
     public enum PlotMarkerShape { TriangleUp, TriangleDown, Diamond, Circle, Cross }

@@ -1,10 +1,10 @@
 using System.Collections.Generic;
 using CommunityToolkit.Mvvm.ComponentModel;
-using DLC_PRO.Data;
-using DLC_PRO.Services;
-using DLC_PRO.ViewModels.Params;
+using DLWC_Duo.Data;
+using DLWC_Duo.Services;
+using DLWC_Duo.ViewModels.Params;
 
-namespace DLC_PRO.ViewModels.Pages {
+namespace DLWC_Duo.ViewModels.Pages {
     /// <summary>
     /// 사이드 메뉴 페이지 ViewModel의 기반 (BatchProcess3 PageViewModel + 장비 갱신 기능).
     /// - <see cref="Track{T}"/>로 등록한 행(ParamRowViewModel)은 페이지가 보일 때 100 ms마다 갱신된다.

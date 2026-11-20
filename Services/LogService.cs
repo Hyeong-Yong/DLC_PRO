@@ -5,13 +5,13 @@ using System.IO;
 using System.Text;
 using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
-using DLC_PRO.Models;
+using DLWC_Duo.Models;
 
-namespace DLC_PRO.Services {
+namespace DLWC_Duo.Services {
     /// <summary>
     /// 앱 로그 + 상태 표시줄 메시지.
     /// 어느 스레드에서 호출해도 되며 목록 갱신은 UI 스레드에서 한다.
-    /// 로그 파일: %AppData%\DLC_PRO\logs\yyyy-MM-dd.log
+    /// 로그 파일: %AppData%\DLWC_Duo\logs\yyyy-MM-dd.log
     /// </summary>
     public sealed partial class LogService : ObservableObject, IDisposable {
         private const int MaxEntries = 3000;

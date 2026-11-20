@@ -3,7 +3,7 @@ using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
-namespace DLC_PRO.ViewModels.Dialogs {
+namespace DLWC_Duo.ViewModels.Dialogs {
     /// <summary>대화상자 종류 (아이콘/버튼 색).</summary>
     public enum DialogKind { Question, Warning, Danger, Info }
 

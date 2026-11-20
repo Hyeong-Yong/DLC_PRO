@@ -8,7 +8,7 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace DLC_PRO.Core;
+namespace DLWC_Duo.Core;
 
 public sealed record DiscoveredDevice(string Address, string Description)
 {

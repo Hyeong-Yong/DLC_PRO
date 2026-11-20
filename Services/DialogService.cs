@@ -3,10 +3,10 @@ using System.Threading;
 using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Platform.Storage;
-using DLC_PRO.Interfaces;
-using DLC_PRO.ViewModels.Dialogs;
+using DLWC_Duo.Interfaces;
+using DLWC_Duo.ViewModels.Dialogs;
 
-namespace DLC_PRO.Services {
+namespace DLWC_Duo.Services {
     /// <summary>
     /// 대화상자/파일 선택 서비스 (BatchProcess3 DialogService 기반).
     /// ViewModel은 이 서비스만 호출하고 View(창, MessageBox)를 직접 다루지 않는다.

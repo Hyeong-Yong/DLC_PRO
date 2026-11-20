@@ -1,10 +1,10 @@
 <Application xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             x:Class="DLC_PRO.App"
-             xmlns:local="using:DLC_PRO"
-             xmlns:p="using:DLC_PRO.ViewModels.Params"
-             xmlns:m="using:DLC_PRO.Models"
-             xmlns:conv="using:DLC_PRO.Converters"
+             x:Class="DLWC_Duo.App"
+             xmlns:local="using:DLWC_Duo"
+             xmlns:p="using:DLWC_Duo.ViewModels.Params"
+             xmlns:m="using:DLWC_Duo.Models"
+             xmlns:conv="using:DLWC_Duo.Converters"
              RequestedThemeVariant="Dark">
     <!-- UI 디자인 시스템은 Avalonia BatchProcess(BatchProcess3)의 App.axaml을 그대로 따른다 (다크 네이비 테마) -->
 
@@ -115,30 +115,30 @@
 
     <Application.Styles>
         <FluentTheme />
-        <StyleInclude Source="avares://DLC_PRO/Styles/Labels.axaml" />
-        <StyleInclude Source="avares://DLC_PRO/Styles/ListBox.axaml" />
-        <StyleInclude Source="avares://DLC_PRO/Styles/TextBlock.axaml" />
-        <StyleInclude Source="avares://DLC_PRO/Styles/TextBox.axaml" />
-        <StyleInclude Source="avares://DLC_PRO/Styles/General.axaml" />
-        <StyleInclude Source="avares://DLC_PRO/Styles/DlcPro.axaml" />
+        <StyleInclude Source="avares://DLWC Duo/Styles/Labels.axaml" />
+        <StyleInclude Source="avares://DLWC Duo/Styles/ListBox.axaml" />
+        <StyleInclude Source="avares://DLWC Duo/Styles/TextBlock.axaml" />
+        <StyleInclude Source="avares://DLWC Duo/Styles/TextBox.axaml" />
+        <StyleInclude Source="avares://DLWC Duo/Styles/General.axaml" />
+        <StyleInclude Source="avares://DLWC Duo/Styles/DlwcDuo.axaml" />
     </Application.Styles>
 
     <Application.Resources>
 
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
-                <MergeResourceInclude Source="avares://DLC_PRO/Controls/ButtonSpinner.axaml" />
-                <MergeResourceInclude Source="avares://DLC_PRO/Controls/Button.axaml" />
-                <MergeResourceInclude Source="avares://DLC_PRO/Controls/IconButton.axaml" />
-                <MergeResourceInclude Source="avares://DLC_PRO/Controls/CheckBox.axaml" />
-                <MergeResourceInclude Source="avares://DLC_PRO/Controls/ToggleButton.axaml" />
-                <MergeResourceInclude Source="avares://DLC_PRO/Controls/ComboBox.axaml" />
-                <MergeResourceInclude Source="avares://DLC_PRO/Controls/ComboBoxItem.axaml" />
-                <MergeResourceInclude Source="avares://DLC_PRO/Controls/ListBoxItem.axaml" />
-                <MergeResourceInclude Source="avares://DLC_PRO/Controls/NumericUpDown.axaml" />
-                <MergeResourceInclude Source="avares://DLC_PRO/Controls/TabControl.axaml" />
-                <MergeResourceInclude Source="avares://DLC_PRO/Controls/TabItem.axaml" />
-                <MergeResourceInclude Source="avares://DLC_PRO/Controls/Card.axaml" />
+                <MergeResourceInclude Source="avares://DLWC Duo/Controls/ButtonSpinner.axaml" />
+                <MergeResourceInclude Source="avares://DLWC Duo/Controls/Button.axaml" />
+                <MergeResourceInclude Source="avares://DLWC Duo/Controls/IconButton.axaml" />
+                <MergeResourceInclude Source="avares://DLWC Duo/Controls/CheckBox.axaml" />
+                <MergeResourceInclude Source="avares://DLWC Duo/Controls/ToggleButton.axaml" />
+                <MergeResourceInclude Source="avares://DLWC Duo/Controls/ComboBox.axaml" />
+                <MergeResourceInclude Source="avares://DLWC Duo/Controls/ComboBoxItem.axaml" />
+                <MergeResourceInclude Source="avares://DLWC Duo/Controls/ListBoxItem.axaml" />
+                <MergeResourceInclude Source="avares://DLWC Duo/Controls/NumericUpDown.axaml" />
+                <MergeResourceInclude Source="avares://DLWC Duo/Controls/TabControl.axaml" />
+                <MergeResourceInclude Source="avares://DLWC Duo/Controls/TabItem.axaml" />
+                <MergeResourceInclude Source="avares://DLWC Duo/Controls/Card.axaml" />
             </ResourceDictionary.MergedDictionaries>
 
              <Thickness x:Key="PrimaryBorderThickness">2</Thickness>
@@ -348,14 +348,14 @@
             <!--   Font Resources     -->
             <!-- ==================== -->
 
-            <FontFamily x:Key="Phosphor">avares://DLC_PRO/Assets/Fonts/Phosphor.ttf#Phosphor</FontFamily>
-            <FontFamily x:Key="PhosphorFill">avares://DLC_PRO/Assets/Fonts/Phosphor-Fill.ttf#Phosphor-Fill</FontFamily>
+            <FontFamily x:Key="Phosphor">avares://DLWC Duo/Assets/Fonts/Phosphor.ttf#Phosphor</FontFamily>
+            <FontFamily x:Key="PhosphorFill">avares://DLWC Duo/Assets/Fonts/Phosphor-Fill.ttf#Phosphor-Fill</FontFamily>
 
             <!-- BatchProcess3는 Noto Sans JP를 쓰지만 한글이 없으므로 기본 글꼴(Inter) + 시스템 한글 글꼴(맑은 고딕) 대체를 사용 -->
             <FontFamily x:Key="DefaultFontFamily">$Default</FontFamily>
             <FontFamily x:Key="MonoFontFamily">Cascadia Mono, Consolas, DejaVu Sans Mono, monospace</FontFamily>
 
-            <!-- DLC_PRO 전용 -->
+            <!-- DLWC_Duo 전용 -->
             <SolidColorBrush x:Key="ReadoutBackground">#10131F</SolidColorBrush>
             <SolidColorBrush x:Key="SidebarBorder">#1E2238</SolidColorBrush>
             <x:Double x:Key="RowLabelMinWidth">150</x:Double>

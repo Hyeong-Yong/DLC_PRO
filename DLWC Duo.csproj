@@ -5,13 +5,20 @@
     <Nullable>enable</Nullable>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <!-- 제품 이름: DLWC Duo (Digital Laser & Wavemeter Controller). 실행 파일 "DLWC Duo.exe".
+         C# 네임스페이스에는 공백을 쓸 수 없어 DLWC_Duo를 쓴다. -->
+    <AssemblyName>DLWC Duo</AssemblyName>
+    <RootNamespace>DLWC_Duo</RootNamespace>
+    <Product>DLWC Duo</Product>
+    <AssemblyTitle>DLWC Duo</AssemblyTitle>
+    <Description>DLWC Duo - Digital Laser &amp; Wavemeter Controller (TOPTICA DLC pro + HighFinesse WS/6)</Description>
   </PropertyGroup>
 
   <ItemGroup>
     <AvaloniaResource Include="Assets\**" />
     <Compile Remove="Tests\**\*.cs" />
     <AvaloniaResource Remove="Tests\**" />
-    <InternalsVisibleTo Include="DLC_PRO.Tests" />
+    <InternalsVisibleTo Include="DLWC Duo.Tests" />
   </ItemGroup>
 
   <ItemGroup>

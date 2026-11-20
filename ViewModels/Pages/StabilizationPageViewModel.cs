@@ -1,13 +1,13 @@
 using System;
 using System.Diagnostics;
 using CommunityToolkit.Mvvm.Input;
-using DLC_PRO.Core;
-using DLC_PRO.Data;
-using DLC_PRO.Models.Plot;
-using DLC_PRO.Services;
-using DLC_PRO.ViewModels.Params;
+using DLWC_Duo.Core;
+using DLWC_Duo.Data;
+using DLWC_Duo.Models.Plot;
+using DLWC_Duo.Services;
+using DLWC_Duo.ViewModels.Params;
 
-namespace DLC_PRO.ViewModels.Pages {
+namespace DLWC_Duo.ViewModels.Pages {
     /// <summary>
     /// Stabilization 페이지 — 출력 파워 안정화(Power Lock) + 외부 PD 보정 + 파워 추세 그래프.
     /// 추세 샘플링은 페이지가 보이지 않아도 계속된다.

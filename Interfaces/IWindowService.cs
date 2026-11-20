@@ -1,6 +1,6 @@
-using DLC_PRO.ViewModels.Wavemeter;
+using DLWC_Duo.ViewModels.Wavemeter;
 
-namespace DLC_PRO.Interfaces {
+namespace DLWC_Duo.Interfaces {
     /// <summary>
     /// 메인 창과 별도인 보조 창 관리 (ViewModel은 창 객체를 직접 만들지 않는다).
     /// </summary>

@@ -1,6 +1,6 @@
-using DLC_PRO.Core;
-using DLC_PRO.Core.Calibration;
-using DLC_PRO.Models;
+using DLWC_Duo.Core;
+using DLWC_Duo.Core.Calibration;
+using DLWC_Duo.Models;
 
 // 튜닝 계수 교정 엔진 검증 (UI 없음). 측정 데이터: Tests/Data/PS_D2_line2.csv, PS_D2_line3.csv (Cs D2 편광 분광, 2026-09-30)
 internal static class CalibrationTests
@@ -66,7 +66,7 @@ internal static class CalibrationTests
 
         // 기본 튜닝 계수 328 MHz/V, 0(초기화) → 328, 교정 정보 저장
         string old = AppSettings.FolderOverride;
-        AppSettings.FolderOverride = Path.Combine(Path.GetTempPath(), "DLC_PRO-cal-" + Guid.NewGuid().ToString("N"));
+        AppSettings.FolderOverride = Path.Combine(Path.GetTempPath(), "DLWC_Duo-cal-" + Guid.NewGuid().ToString("N"));
         try {
             Directory.CreateDirectory(AppSettings.FolderOverride);
             Check(Math.Abs(AppSettings.Load(1).Freq.CoefGHzPerV - 0.328) < 1e-12 && Math.Abs(AppSettings.Load(2).Freq.CoefGHzPerV - 0.4927) < 1e-12, "fresh settings default: laser1 328 MHz/V, laser2 (1470 nm) 492.7 MHz/V");
