@@ -29,6 +29,12 @@ internal static class AutoLockUiTests
         return text;
     }
 
+    private static Dictionary<string, string> ReadZip(string path) {
+        using var zip = System.IO.Compression.ZipFile.OpenRead(path);
+        return zip.Entries.ToDictionary(e => e.FullName, e => { using var r = new StreamReader(e.Open()); return r.ReadToEnd(); });
+    }
+    private static string[][] Rows(string csv) => csv.Split('\n', StringSplitOptions.RemoveEmptyEntries).Skip(1).Select(l => l.Split(',')).ToArray();
+
     public static async Task RunOnUi(MainViewModel main, DeviceService dev, WavemeterService wlm, Func<string, Task> capture) {
         using var rig = new DualLaserRig();
         rig.Set(1, P.LockType, "2"); rig.Set(1, P.LockFilterEdgeLevel, "0.05"); rig.Set(1, P.LockLockingDelay, "0"); rig.Set(1, P.LockFilterTop, "#f"); rig.Set(1, P.AmpCcEnabled, "#f");
@@ -86,6 +92,11 @@ internal static class AutoLockUiTests
         Check((await Answer(main, false)).Contains("PID는 바꾸지 않습니다"), "confirmation lists limits"); await start;
         Check(!page.IsRunning, "cancelling the confirmation does not start");
 
+        // 락 과정 기록을 켜 둔 채 락한다 → 락이 유지되면 기록이 스스로 끝난다
+        page.RecordHoldSeconds = 3; page.RecordMemo = "세기 1 mW, \"셀\" 25 °C";
+        Task session = page.ToggleRecordCommand.ExecuteAsync(null);
+        Check(await WaitFor(() => page.RecordStatus.StartsWith("기록 중")) && page.IsRecording, "session recording runs");
+        await dev.Device.SetAsync(P.Pid(1, P.PidGainP), 0.7);
         start = page.StartCommand.ExecuteAsync(null);
         await Answer(main); await start;
         Check(page.IsRunning && !page.ApplyLimitsCommand.CanExecute(null), "running: limits cannot be changed");
@@ -98,19 +109,41 @@ internal static class AutoLockUiTests
         page.StopCommand.Execute(null);
         Check(await WaitFor(() => !page.IsRunning) && await dev.Device.RunAsync(c => c.GetInt(P.LockState)) == (int)LockStateCode.Locked, "stop keeps the lock");
 
-        // ---- 수동 기록 ----
+        // ---- 락 과정 기록: 파일 하나만으로 분석할 수 있어야 한다 ----
+        Check(await WaitFor(() => !page.IsRecording, 20000), "recording ends by itself after the lock holds"); await session;
+        var file = ReadZip(page.LastRecordPath);
+        using (var meta = System.Text.Json.JsonDocument.Parse(file["session.json"])) {
+            var m = meta.RootElement;
+            Check(m.GetProperty("outcome").GetString() == "locked" && m.GetProperty("lock_attempts").GetInt32() >= 1 && Math.Abs(m.GetProperty("end_offset_mhz").GetDouble()) < 200, "session result saved");
+            Check(m.GetProperty("memo").GetString() == page.RecordMemo && m.GetProperty("limits").GetProperty("PztMax").GetDouble() == 100, "memo and applied limits saved");
+        }
+        Check(file["params_start.csv"].Contains(P.Pid(1, P.PidGainI)) && file["params_end.csv"].Contains(P.LockType) && !file["params_start.csv"].Contains("serial"), "settings saved without serial numbers");
+        Check(Rows(file["changes.csv"]).Any(r => r[2] == P.Pid(1, P.PidGainP) && r[4].Contains("0.7")), "a setting changed by hand is noticed");
+        var state = Rows(file["state.csv"]);
+        Check(state.Length > 30 && state.Count(r => r[15] != "") > state.Length * 0.9 && state.Any(r => r[14] == "5"), $"state log: {state.Length} rows with wavemeter");
+        var index = Rows(file["trace_index.csv"]);
+        string back = index.Last(r => r[3] == "background" || r[3] == "scan")[0];
+        var points = Rows(file["traces.csv"]).Where(r => r[0] == back).Select(r => (X: double.Parse(r[1], CultureInfo.InvariantCulture), Y: double.Parse(r[2], CultureInfo.InvariantCulture))).OrderBy(q => q.X).ToArray();
+        PsFitResult fit = PsFit.Fit(new SweepTrace(points.Select(q => q.X).ToArray(), points.Select(q => q.Y).ToArray()), 0.328, out string fitError);
+        Check(fit != null && Math.Abs(laser.Ghz(fit.CenterV)) * 1000 < 5, "recorded trace can be fitted again from the file " + fitError);
+
+        page.RecordHoldSeconds = 1;
         writes = rig.Requests.Count(q => q.StartsWith("(param-set!") || q.StartsWith("(exec"));
-        Task record = page.ToggleRecordCommand.ExecuteAsync(null);
-        await Task.Delay(1500);
-        Check(page.IsRecording, "manual recording runs"); _ = page.ToggleRecordCommand.ExecuteAsync(null); await record;
-        Check(rig.Requests.Count(q => q.StartsWith("(param-set!") || q.StartsWith("(exec")) == writes
-            && Directory.GetFiles(Path.Combine(AppSettings.Folder, "autolock"), "timeline.csv", SearchOption.AllDirectories).Any(f => f.Contains("manual")), "manual recording is read-only and saved");
+        session = page.ToggleRecordCommand.ExecuteAsync(null);
+        await Task.Delay(4000);
+        Check(page.IsRecording && page.RecordStatus.Contains("이미 락되어"), "already locked: waits for a new lock instead of ending");
+        _ = page.ToggleRecordCommand.ExecuteAsync(null); await session;
+        Check(rig.Requests.Count(q => q.StartsWith("(param-set!") || q.StartsWith("(exec")) == writes, "recording writes nothing to the device");
+        Check(ReadZip(page.LastRecordPath)["session.json"].Contains("\"stopped\"") && page.RecordStatus.Contains("직접 끝냈습니다"), "stopping by hand still saves the file");
 
         // ---- 동작 중 연결 해제 ----
         start = page.StartCommand.ExecuteAsync(null); await Answer(main); await start;
         Check(page.IsRunning, "restarts on an existing lock");
+        session = page.ToggleRecordCommand.ExecuteAsync(null); await Task.Delay(1500);
         Task off = main.ToggleConnectCommand.ExecuteAsync(null); await Answer(main); await off;
         Check(await WaitFor(() => !page.IsRunning) && !main.IsConnected, "disconnect stops automatic locking");
+        await session;
+        Check(!page.IsRecording && ReadZip(page.LastRecordPath).ContainsKey("state.csv"), "disconnect keeps the recorded data");
         page.ClearLimitsCommand.Execute(null);
         Check(!page.LimitsApplied && AutoLockLimits.Load(Path.Combine(AppSettings.Folder, "autolock-limits.ini")) == null, "clearing removes the applied limits");
         stop.Cancel(); await couple; await wlm.DisconnectAsync(); wlm.BackendFactory = null;

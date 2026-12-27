@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using System.Threading;
@@ -234,7 +235,8 @@ namespace DLWC_Duo.ViewModels.Pages {
         public async Task ShutdownAsync() {
             Cancel();
             _recordStop?.Cancel();
-            await Task.WhenAny(_run, Task.Delay(3000));
+            Task record = ToggleRecordCommand.ExecutionTask ?? Task.CompletedTask;
+            await Task.WhenAny(Task.WhenAll(_run, record), Task.Delay(5000));   // 기록 파일을 묶을 시간을 준다
         }
 
         private void ShowPhase(AutoLockPhase p, string m) {
@@ -284,25 +286,58 @@ namespace DLWC_Duo.ViewModels.Pages {
             return (s.Temperature is > -20 and < 60 ? s.Temperature : null, s.Pressure is > 500 and < 1200 ? s.Pressure : null);
         }
 
+        /// <summary>락이 이 시간만큼 유지되면 기록을 끝낸다 (테스트에서만 바꾼다).</summary>
+        internal double RecordHoldSeconds = 30;
         [ObservableProperty]
         [NotifyPropertyChangedFor(nameof(RecordText))]
         private bool _isRecording;
-        public string RecordText => IsRecording ? "수동 락 기록 정지" : "수동 락 기록 시작";
-        public string RecordFolderText => "저장 위치: " + BaseFolder;
+        [ObservableProperty] private string _recordMemo = "";
+        [ObservableProperty] private string _recordStatus = "";
+        public string RecordText => IsRecording ? "기록 끝내기" : "락 과정 기록 시작";
+        public string RecordFolder => Path.Combine(BaseFolder, "sessions");
+        /// <summary>마지막으로 만든 기록 파일 (없으면 빈 문자열).</summary>
+        public string LastRecordPath { get; private set; } = "";
 
+        /// <summary>락이 될 때까지 변수와 파형을 기록해 zip 하나로 묶는다. 장비 값은 바꾸지 않으므로 한계값이 없어도 된다.</summary>
         [RelayCommand(AllowConcurrentExecutions = true)]
         private async Task ToggleRecordAsync() {
             if (IsRecording) { _recordStop?.Cancel(); return; }
-            if (!Dev.IsConnected) { Message = "DLC pro가 연결되어 있지 않습니다."; return; }
+            if (!Dev.IsConnected) { RecordStatus = "DLC pro가 연결되어 있지 않습니다."; return; }
             IsRecording = true;
+            RecordStatus = "설정값을 읽는 중";
             using var stop = _recordStop = new CancellationTokenSource();
-            var journal = new AutoLockLog(Path.Combine(BaseFolder, "manual"), new SystemLockClock());
-            journal.EventAdded += (t, n, d) => Dispatcher.UIThread.Post(() => AddEvent(t, n, d));
-            bool ch2 = SignalIndex == 1;
-            try { await Task.Run(() => ManualLockRecorder.RunAsync(Dev.Device, ch2, () => _feed.Latest, Environment, journal, stop.Token)); }
-            catch (OperationCanceledException) { }
+            string memo = RecordMemo;
+            PropertyChangedEventHandler follow = (_, e) => { if (e.PropertyName == nameof(RecordMemo)) memo = RecordMemo; };
+            PropertyChanged += follow;
+            try {
+                var recorder = new LockSessionRecorder(Dev.Device) {
+                    HoldSeconds = RecordHoldSeconds, LatestGhz = () => _feed.Latest, Environment = Environment, AutoLockRunning = () => IsRunning, Memo = () => memo,
+                    Info = new Dictionary<string, object?> {
+                        ["ghz_per_volt"] = Dev.Settings.Freq.CoefGHzPerV, ["ghz_per_kelvin_guess"] = (double?)GhzPerKelvin,
+                        ["ps_channel"] = SignalIndex == 1 ? "ch2" : "ch1", ["limits"] = LimitsApplied ? _applied!.ToInput() : null,
+                        ["wavemeter_measuring"] = _wlm.IsMeasuring,
+                    },
+                };
+                recorder.Progress += m => Dispatcher.UIThread.Post(() => { if (IsRecording) RecordStatus = m; });
+                LockSessionResult r = await Task.Run(() => recorder.RunAsync(RecordFolder, stop.Token));
+                IsRecording = false;                           // 늦게 도착한 진행 문구가 결과를 덮지 않게 먼저 바꾼다
+                LastRecordPath = r.ZipPath;
+                string what = r.Outcome switch { "locked" => "락 성공까지 기록했습니다", "stopped" => "직접 끝냈습니다 (락 전)", "disconnected" => "연결이 끊겨 끝났습니다",
+                    "timeout" => "3시간이 지나 끝났습니다", _ => "오류로 끝났습니다: " + r.Error };
+                RecordStatus = what + " · " + (int)r.Seconds + "초 · 파형 " + r.Traces + "개 · 락 시도 " + r.LockAttempts + "회\n" + Path.GetFileName(r.ZipPath);
+                _log.Info("[Auto Lock] 락 과정 기록 저장: " + r.ZipPath);
+            }
+            catch (Exception ex) { RecordStatus = "기록을 저장하지 못했습니다: " + ex.Message; Dev.ReportError(ex); }
+            finally { PropertyChanged -= follow; _recordStop = null; IsRecording = false; }
+        }
+
+        [RelayCommand]
+        private void OpenRecordFolder() {
+            try {
+                Directory.CreateDirectory(RecordFolder);
+                Process.Start(new ProcessStartInfo { FileName = RecordFolder, UseShellExecute = true });
+            }
             catch (Exception ex) { Dev.ReportError(ex); }
-            finally { _recordStop = null; IsRecording = false; }
         }
 
         [RelayCommand(CanExecute = nameof(IsIdle))]

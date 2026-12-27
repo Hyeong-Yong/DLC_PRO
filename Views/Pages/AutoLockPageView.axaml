@@ -86,14 +86,17 @@
                         <TextBlock Classes="hint" TextWrapping="Wrap" Text="동작 중에는 Scan &amp; Lock, ReLock 페이지에서 값을 바꾸지 마세요. 증폭기가 켜져 있으면 PZT만 움직입니다. PZT 계수는 Scan &amp; Lock 페이지에서 교정한 값을 씁니다." />
                     </StackPanel>
                 </Card>
-                <Card Header="기록" IconText="&#xe3ee;">
+                <Card Header="락 과정 기록" IconText="&#xe3ee;">
                     <StackPanel Spacing="8">
-                        <TextBlock Classes="hint" TextWrapping="Wrap" Text="직접 락하는 동안 온도, 전류, PZT, 파장계 값과 파형을 시간별로 저장합니다. 장비 값은 바꾸지 않습니다." />
+                        <TextBlock Classes="hint" TextWrapping="Wrap" Text="시작을 누른 뒤 평소처럼 직접 락하세요. 락이 30초 유지되면 스스로 끝나고, 모든 변수와 파형이 zip 파일 하나로 저장됩니다. 장비 값은 바꾸지 않습니다." />
+                        <TextBlock Classes="row-label" Text="메모 (레이저 세기, 셀 온도, 바꾼 점 등)" />
+                        <TextBox Text="{Binding RecordMemo}" />
                         <WrapPanel Orientation="Horizontal" ItemSpacing="8" LineSpacing="8">
-                            <IconButton Classes="small outline" IconText="&#xe3ee;" Content="{Binding RecordText}" Command="{Binding ToggleRecordCommand}" />
-                            <IconButton Classes="small outline" IconText="&#xe038;" Content="기준 다시 잡기" Command="{Binding ResetHistoryCommand}" />
+                            <IconButton Classes="small success" IconText="&#xe3ee;" Content="{Binding RecordText}" Command="{Binding ToggleRecordCommand}" />
+                            <IconButton Classes="small outline" IconText="&#xe248;" Content="저장 폴더 열기" Command="{Binding OpenRecordFolderCommand}" />
                         </WrapPanel>
-                        <TextBlock Classes="hint" TextWrapping="Wrap" Text="{Binding RecordFolderText}" />
+                        <TextBlock Classes="info" TextWrapping="Wrap" Text="{Binding RecordStatus}" />
+                        <IconButton Classes="small outline" IconText="&#xe038;" Content="자동 락 기준 다시 잡기" Command="{Binding ResetHistoryCommand}" />
                     </StackPanel>
                 </Card>
             </StackPanel>
