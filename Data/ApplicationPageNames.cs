@@ -7,6 +7,7 @@ namespace DLWC_Duo.Data {
         Laser,
         ScanLock,
         Relock,
+        AutoLock,
         Stabilization,
         WideScan,
         Recorder,

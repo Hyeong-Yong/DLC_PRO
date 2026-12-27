@@ -16,6 +16,7 @@ internal sealed class DualLaserRig : IDisposable
     public int CommandPort => ((IPEndPoint)_cmd.LocalEndpoint).Port;
     public int MonitorPort => ((IPEndPoint)_mon.LocalEndpoint).Port;
     public bool HasSecond = true;
+    internal DlcSim.Sim First => _first;
     public DualLaserRig() {
         Set(1, "laser1:label", "\"TA852\""); Set(2, "laser1:label", "\"TA1470\"");
         Set(2, "laser1:dl:cc:current-set", "82.0");

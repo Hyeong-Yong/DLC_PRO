@@ -59,6 +59,7 @@ namespace DLWC_Duo.ViewModels {
             // 페이지가 보이지 않아도 동작해야 하기 때문 (WinForms 버전의 모든 탭과 동일)
             _pageFactory.GetPageViewModel<ScanLockPageViewModel>();
             _pageFactory.GetPageViewModel<RelockPageViewModel>();
+            _pageFactory.GetPageViewModel<AutoLockPageViewModel>();
             _pageFactory.GetPageViewModel<StabilizationPageViewModel>();
             _pageFactory.GetPageViewModel<WideScanPageViewModel>();
             _pageFactory.GetPageViewModel<RecorderPageViewModel>();
@@ -81,7 +82,7 @@ namespace DLWC_Duo.ViewModels {
         private bool _sideMenuExpanded;
 
         [ObservableProperty]
-        [NotifyPropertyChangedFor(nameof(LaserPageIsActive), nameof(ScanLockPageIsActive), nameof(RelockPageIsActive),
+        [NotifyPropertyChangedFor(nameof(LaserPageIsActive), nameof(ScanLockPageIsActive), nameof(RelockPageIsActive), nameof(AutoLockPageIsActive),
             nameof(StabilizationPageIsActive), nameof(WideScanPageIsActive), nameof(RecorderPageIsActive),
             nameof(SystemPageIsActive), nameof(ConsolePageIsActive), nameof(SettingsPageIsActive), nameof(HardwarePageIsActive), nameof(WavemeterPageIsActive), nameof(CanUseLaserControls), nameof(CanUseCurrentPage))]
         private PageViewModel _currentPage;
@@ -117,7 +118,7 @@ namespace DLWC_Duo.ViewModels {
                 int id = row.Id;
                 var service = _controller.CreateLaserService(id);
                 service.SafetyTripped += reason => OnSafetyTripped($"Laser {id}: " + reason);
-                _workspaces[id] = (service, PageFactory.ForLaser(service, _dialogs, _log));
+                _workspaces[id] = (service, PageFactory.ForLaser(service, _dialogs, _log, _wlm));
             }
             foreach (var w in _workspaces.Values) {
                 bool present = false;
@@ -129,6 +130,7 @@ namespace DLWC_Duo.ViewModels {
         public bool LaserPageIsActive => CurrentPage.PageName == ApplicationPageNames.Laser;
         public bool ScanLockPageIsActive => CurrentPage.PageName == ApplicationPageNames.ScanLock;
         public bool RelockPageIsActive => CurrentPage.PageName == ApplicationPageNames.Relock;
+        public bool AutoLockPageIsActive => CurrentPage.PageName == ApplicationPageNames.AutoLock;
         public bool StabilizationPageIsActive => CurrentPage.PageName == ApplicationPageNames.Stabilization;
         public bool WideScanPageIsActive => CurrentPage.PageName == ApplicationPageNames.WideScan;
         public bool RecorderPageIsActive => CurrentPage.PageName == ApplicationPageNames.Recorder;
@@ -165,6 +167,7 @@ namespace DLWC_Duo.ViewModels {
         [RelayCommand] private void GoToLaser() => CurrentPage = _pageFactory.GetPageViewModel<LaserPageViewModel>();
         [RelayCommand] private void GoToScanLock() => CurrentPage = _pageFactory.GetPageViewModel<ScanLockPageViewModel>();
         [RelayCommand] private void GoToRelock() => CurrentPage = _pageFactory.GetPageViewModel<RelockPageViewModel>();
+        [RelayCommand] private void GoToAutoLock() => CurrentPage = _pageFactory.GetPageViewModel<AutoLockPageViewModel>();
         [RelayCommand] private void GoToStabilization() => CurrentPage = _pageFactory.GetPageViewModel<StabilizationPageViewModel>();
         [RelayCommand] private void GoToWideScan() => CurrentPage = _pageFactory.GetPageViewModel<WideScanPageViewModel>();
         [RelayCommand] private void GoToRecorder() => CurrentPage = _pageFactory.GetPageViewModel<RecorderPageViewModel>();
@@ -182,6 +185,7 @@ namespace DLWC_Duo.ViewModels {
                     case ApplicationPageNames.Laser: GoToLaser(); return;
                     case ApplicationPageNames.ScanLock: GoToScanLock(); return;
                     case ApplicationPageNames.Relock: GoToRelock(); return;
+                    case ApplicationPageNames.AutoLock: GoToAutoLock(); return;
                     case ApplicationPageNames.Stabilization: GoToStabilization(); return;
                     case ApplicationPageNames.WideScan: GoToWideScan(); return;
                     case ApplicationPageNames.Recorder: GoToRecorder(); return;
@@ -248,6 +252,7 @@ namespace DLWC_Duo.ViewModels {
             try {
                 if (_controller.IsConnected) {
                     if (!await _dialogs.ConfirmAsync("연결 해제", "연결을 끊어도 레이저 출력과 락은 현재 상태를 유지합니다. 연결을 끊을까요?")) return;
+                    await StopAutoLocksAsync();
                     foreach (var w in _workspaces.Values) w.Dev.Safety.CancelRamp();
                     await _controller.DisconnectAsync();
                     StopDemo();
@@ -471,7 +476,16 @@ namespace DLWC_Duo.ViewModels {
             catch (Exception ex) { _dev.ReportError(ex); }
         }
 
+        /// <summary>자동 락과 수동 락 기록을 멈춘다 (걸려 있는 락은 그대로).</summary>
+        private async Task StopAutoLocksAsync() {
+            foreach (var w in _workspaces.Values)
+                await ((AutoLockPageViewModel)w.Pages.GetPageViewModel<AutoLockPageViewModel>()).ShutdownAsync();
+        }
+
         private async Task StopAllLasersAsync(bool includeMaster) {
+            // 레이저를 끄는 동안 자동 락이 값을 바꾸지 않도록 먼저 취소한다 (기다리지 않는다)
+            if (includeMaster)
+                foreach (var w in _workspaces.Values) ((AutoLockPageViewModel)w.Pages.GetPageViewModel<AutoLockPageViewModel>()).Cancel();
             var tasks = new List<Task>();
             foreach (var row in _hardware.Lasers) {
                 var service = _workspaces[row.Id].Dev;
@@ -531,6 +545,7 @@ namespace DLWC_Duo.ViewModels {
                         return false;
                 }
             }
+            await StopAutoLocksAsync();
             _closingConfirmed = true;
             return true;
         }

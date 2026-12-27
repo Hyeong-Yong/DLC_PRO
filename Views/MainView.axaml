@@ -50,6 +50,9 @@
                         <IconButton Classes="subtle" IconText="&#xe094;" HorizontalAlignment="Stretch" Classes.active="{Binding RelockPageIsActive}" Command="{Binding GoToRelockCommand}" IsEnabled="{Binding CanUseLaserControls}" ToolTip.Tip="ReLock">
                             <Label Content="ReLock" IsVisible="{Binding SideMenuExpanded}" />
                         </IconButton>
+                        <IconButton Classes="subtle" IconText="&#xe2fa;" HorizontalAlignment="Stretch" Classes.active="{Binding AutoLockPageIsActive}" Command="{Binding GoToAutoLockCommand}" IsEnabled="{Binding CanUseLaserControls}" ToolTip.Tip="Auto Lock">
+                            <Label Content="Auto Lock" IsVisible="{Binding SideMenuExpanded}" />
+                        </IconButton>
                         <IconButton Classes="subtle" IconText="&#xe628;" HorizontalAlignment="Stretch" Classes.active="{Binding StabilizationPageIsActive}" Command="{Binding GoToStabilizationCommand}" IsEnabled="{Binding CanUseLaserControls}" ToolTip.Tip="Stabilization">
                             <Label Content="Stabilization" IsVisible="{Binding SideMenuExpanded}" />
                         </IconButton>

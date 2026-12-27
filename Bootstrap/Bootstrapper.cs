@@ -29,6 +29,7 @@ namespace DLWC_Duo.Bootstrap {
             collection.AddSingleton<LaserPageViewModel>();
             collection.AddSingleton<ScanLockPageViewModel>();
             collection.AddSingleton<RelockPageViewModel>();
+            collection.AddSingleton<AutoLockPageViewModel>();
             collection.AddSingleton<StabilizationPageViewModel>();
             collection.AddSingleton<WideScanPageViewModel>();
             collection.AddSingleton<RecorderPageViewModel>();
@@ -41,6 +42,7 @@ namespace DLWC_Duo.Bootstrap {
                 _ when type == typeof(LaserPageViewModel) => x.GetRequiredService<LaserPageViewModel>(),
                 _ when type == typeof(ScanLockPageViewModel) => x.GetRequiredService<ScanLockPageViewModel>(),
                 _ when type == typeof(RelockPageViewModel) => x.GetRequiredService<RelockPageViewModel>(),
+                _ when type == typeof(AutoLockPageViewModel) => x.GetRequiredService<AutoLockPageViewModel>(),
                 _ when type == typeof(StabilizationPageViewModel) => x.GetRequiredService<StabilizationPageViewModel>(),
                 _ when type == typeof(WideScanPageViewModel) => x.GetRequiredService<WideScanPageViewModel>(),
                 _ when type == typeof(RecorderPageViewModel) => x.GetRequiredService<RecorderPageViewModel>(),

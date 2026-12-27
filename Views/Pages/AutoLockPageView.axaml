@@ -1,0 +1,120 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:pages="using:DLWC_Duo.ViewModels.Pages"
+             xmlns:vm="using:DLWC_Duo.ViewModels"
+             xmlns:m="using:DLWC_Duo.Models"
+             xmlns:conv="using:DLWC_Duo.Converters"
+             mc:Ignorable="d" d:DesignWidth="1200" d:DesignHeight="800"
+             x:Class="DLWC_Duo.Views.Pages.AutoLockPageView"
+             x:DataType="pages:AutoLockPageViewModel"
+             Foreground="{DynamicResource PrimaryForeground}">
+    <Grid RowDefinitions="Auto, *" ColumnDefinitions="470, *">
+        <!-- 페이지 헤더 -->
+        <StackPanel Grid.Row="0" Grid.ColumnSpan="2" Margin="{DynamicResource PagePaddingFirst}" Spacing="2">
+            <TextBlock Classes="page-title" Text="{Binding Title}" />
+            <TextBlock Classes="page-subtitle" Text="{Binding Subtitle}" />
+        </StackPanel>
+
+        <!-- 왼쪽: 설정 카드 -->
+        <ScrollViewer Grid.Row="1" Grid.Column="0" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Margin="28 0 12 20" Classes="cards">
+                <Card Header="1. 한계값 (필수)" IconText="&#xe40c;">
+                    <StackPanel Spacing="8">
+                        <TextBlock Classes="hint" Text="8개를 모두 입력하고 [적용]해야 자동 락을 시작할 수 있습니다. 값을 고치면 다시 적용해야 합니다. 스윕의 양 끝도 PZT 전압 한계 안에 있어야 합니다." />
+                        <Grid ColumnDefinitions="80, *, *, 36" ColumnSpacing="8">
+                            <TextBlock Grid.Column="1" Classes="hint" Text="최소" />
+                            <TextBlock Grid.Column="2" Classes="hint" Text="최대" />
+                        </Grid>
+                        <Grid ColumnDefinitions="80, *, *, 36" ColumnSpacing="8">
+                            <TextBlock Classes="row-label" Text="온도" />
+                            <NumericUpDown Grid.Column="1" Classes="compact" FormatString="0.####" Increment="0.1" Minimum="-50" Maximum="100" Value="{Binding TempMin}" IsEnabled="{Binding IsIdle}" />
+                            <NumericUpDown Grid.Column="2" Classes="compact" FormatString="0.####" Increment="0.1" Minimum="-50" Maximum="100" Value="{Binding TempMax}" IsEnabled="{Binding IsIdle}" />
+                            <TextBlock Grid.Column="3" Classes="unit" Text="°C" />
+                        </Grid>
+                        <Grid ColumnDefinitions="80, *, *, 36" ColumnSpacing="8">
+                            <TextBlock Classes="row-label" Text="전류" />
+                            <NumericUpDown Grid.Column="1" Classes="compact" FormatString="0.####" Increment="1" Minimum="0" Maximum="10000" Value="{Binding CurrentMin}" IsEnabled="{Binding IsIdle}" />
+                            <NumericUpDown Grid.Column="2" Classes="compact" FormatString="0.####" Increment="1" Minimum="0" Maximum="10000" Value="{Binding CurrentMax}" IsEnabled="{Binding IsIdle}" />
+                            <TextBlock Grid.Column="3" Classes="unit" Text="mA" />
+                        </Grid>
+                        <Grid ColumnDefinitions="80, *, *, 36" ColumnSpacing="8">
+                            <TextBlock Classes="row-label" Text="PZT 전압" />
+                            <NumericUpDown Grid.Column="1" Classes="compact" FormatString="0.####" Increment="1" Minimum="-200" Maximum="200" Value="{Binding PztMin}" IsEnabled="{Binding IsIdle}" />
+                            <NumericUpDown Grid.Column="2" Classes="compact" FormatString="0.####" Increment="1" Minimum="-200" Maximum="200" Value="{Binding PztMax}" IsEnabled="{Binding IsIdle}" />
+                            <TextBlock Grid.Column="3" Classes="unit" Text="V" />
+                        </Grid>
+                        <Grid ColumnDefinitions="80, *, *, 36" ColumnSpacing="8">
+                            <TextBlock Classes="row-label" Text="스윕 폭" />
+                            <NumericUpDown Grid.Column="1" Classes="compact" FormatString="0.####" Increment="0.5" Minimum="0" Maximum="200" Value="{Binding SweepMin}" IsEnabled="{Binding IsIdle}" />
+                            <NumericUpDown Grid.Column="2" Classes="compact" FormatString="0.####" Increment="0.5" Minimum="0" Maximum="200" Value="{Binding SweepMax}" IsEnabled="{Binding IsIdle}" />
+                            <TextBlock Grid.Column="3" Classes="unit" Text="V" />
+                        </Grid>
+                        <WrapPanel Orientation="Horizontal" ItemSpacing="8" LineSpacing="8">
+                            <IconButton Classes="small success" IconText="&#xe248;" Content="적용" Command="{Binding ApplyLimitsCommand}" />
+                            <IconButton Classes="small outline" IconText="&#xec54;" Content="지우기" Command="{Binding ClearLimitsCommand}" />
+                        </WrapPanel>
+                        <TextBlock Classes="info" Foreground="{DynamicResource GreenAccent}" Text="{Binding LimitsStateText}" IsVisible="{Binding LimitsApplied}" />
+                        <TextBlock Classes="info" Foreground="{DynamicResource AmberAccent}" Text="{Binding LimitsStateText}" IsVisible="{Binding !LimitsApplied}" />
+                        <TextBlock Classes="hint" TextWrapping="Wrap" Text="{Binding LimitsMessage}" />
+                        <TextBlock Classes="hint" TextWrapping="Wrap" Text="{Binding DeviceLimitsText}" />
+                    </StackPanel>
+                </Card>
+                <Card Header="2. 자동 락" IconText="&#xe2fa;">
+                    <StackPanel Spacing="8">
+                        <Grid ColumnDefinitions="150, *" ColumnSpacing="8">
+                            <TextBlock Classes="row-label" Text="PS 신호" />
+                            <ComboBox Grid.Column="1" SelectedIndex="{Binding SignalIndex}" IsEnabled="{Binding IsIdle}" HorizontalAlignment="Stretch">
+                                <ComboBoxItem Content="스코프 CH1" />
+                                <ComboBoxItem Content="스코프 CH2" />
+                            </ComboBox>
+                        </Grid>
+                        <Grid ColumnDefinitions="150, *, 50" ColumnSpacing="8">
+                            <TextBlock Classes="row-label" Text="온도 감도 (추정)" />
+                            <NumericUpDown Grid.Column="1" Classes="compact" FormatString="0.##" Increment="1" Minimum="-200" Maximum="200" Value="{Binding GhzPerKelvin}" IsEnabled="{Binding IsIdle}" />
+                            <TextBlock Grid.Column="2" Classes="unit" Text="GHz/K" />
+                        </Grid>
+                        <CheckBox Content="선 중심에 락 (Edge Level을 자동으로 맞춤)" IsChecked="{Binding LockAtLineCenter}" IsEnabled="{Binding IsIdle}" />
+                        <CheckBox Content="온도보다 전류를 먼저 시도" IsChecked="{Binding CurrentFirst}" IsEnabled="{Binding IsIdle}" />
+                        <WrapPanel Orientation="Horizontal" ItemSpacing="8" LineSpacing="8">
+                            <IconButton Classes="small success" IconText="&#xe2fa;" Content="자동 락 시작" Command="{Binding StartCommand}" />
+                            <IconButton Classes="small outline alert" IconText="&#xec54;" Content="정지 (락은 유지)" Command="{Binding StopCommand}" />
+                        </WrapPanel>
+                        <TextBlock Classes="readout" TextAlignment="Left" FontSize="20" Text="{Binding PhaseText}" />
+                        <TextBlock Classes="hint" TextWrapping="Wrap" Text="{Binding Message}" />
+                        <TextBlock Classes="hint" TextWrapping="Wrap" Text="동작 중에는 Scan &amp; Lock, ReLock 페이지에서 값을 바꾸지 마세요. 증폭기가 켜져 있으면 PZT만 움직입니다. PZT 계수는 Scan &amp; Lock 페이지에서 교정한 값을 씁니다." />
+                    </StackPanel>
+                </Card>
+                <Card Header="기록" IconText="&#xe3ee;">
+                    <StackPanel Spacing="8">
+                        <TextBlock Classes="hint" TextWrapping="Wrap" Text="직접 락하는 동안 온도, 전류, PZT, 파장계 값과 파형을 시간별로 저장합니다. 장비 값은 바꾸지 않습니다." />
+                        <WrapPanel Orientation="Horizontal" ItemSpacing="8" LineSpacing="8">
+                            <IconButton Classes="small outline" IconText="&#xe3ee;" Content="{Binding RecordText}" Command="{Binding ToggleRecordCommand}" />
+                            <IconButton Classes="small outline" IconText="&#xe038;" Content="기준 다시 잡기" Command="{Binding ResetHistoryCommand}" />
+                        </WrapPanel>
+                        <TextBlock Classes="hint" TextWrapping="Wrap" Text="{Binding RecordFolderText}" />
+                    </StackPanel>
+                </Card>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- 오른쪽: 마지막 파형 + 이벤트 -->
+        <Grid Grid.Row="1" Grid.Column="1" RowDefinitions="3*, 2*" RowSpacing="12" Margin="12 0 28 20">
+            <PlotView Model="{Binding Plot}" />
+            <Border Grid.Row="1" Background="{DynamicResource CardBackground}" BorderBrush="{DynamicResource CardBorder}" BorderThickness="1" CornerRadius="{DynamicResource CornerLg}" Padding="4">
+                <ListBox Classes="log" ItemsSource="{Binding Events}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate DataType="pages:AutoLockEvent">
+                            <Grid ColumnDefinitions="130, 150, *">
+                                <TextBlock Text="{Binding TimeText}" Foreground="{DynamicResource SecondaryForeground}" />
+                                <TextBlock Grid.Column="1" Text="{Binding Name}" />
+                                <TextBlock Grid.Column="2" Text="{Binding Detail}" TextTrimming="CharacterEllipsis" />
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

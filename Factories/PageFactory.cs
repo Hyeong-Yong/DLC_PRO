@@ -12,13 +12,14 @@ namespace DLWC_Duo.Factories {
             _factory = factory;
         }
 
-        public static PageFactory ForLaser(DeviceService dev, DialogService dialogs, LogService log) {
+        public static PageFactory ForLaser(DeviceService dev, DialogService dialogs, LogService log, WavemeterService wlm) {
             var pages = new Dictionary<Type, PageViewModel>();
             PageViewModel[] all = {
                 new LaserPageViewModel(dev, dialogs, log), new ScanLockPageViewModel(dev, dialogs, log),
                 new RelockPageViewModel(dev, log, dialogs), new StabilizationPageViewModel(dev),
                 new WideScanPageViewModel(dev, dialogs, log), new RecorderPageViewModel(dev, dialogs, log),
-                new SystemPageViewModel(dev, log), new ConsolePageViewModel(dev), new SettingsPageViewModel(dev, log)
+                new SystemPageViewModel(dev, log), new ConsolePageViewModel(dev), new SettingsPageViewModel(dev, log),
+                new AutoLockPageViewModel(dev, dialogs, log, wlm)
             };
             foreach (var page in all) pages[page.GetType()] = page;
             return new PageFactory(type => pages[type]);

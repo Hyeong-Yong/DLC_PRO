@@ -28,6 +28,10 @@ dotnet run --project "DLWC Duo.csproj"
 - **데모 모드**: 연결 막대의 [데모 연결 (가상 장비)] 또는 `-- --demo`를 쓰면, 하드웨어 없이 레이저 2대짜리 가상 DLC pro로 모든 제어 UI를 볼 수 있습니다. 루프백으로만 동작하며 실제 장비에는 접속하지 않습니다.
 - 자세한 내용은 [튜닝 계수 교정·데모 모드](Docs/튜닝계수_교정_데모모드_2026-10-01.md)를 참고하세요.
 
+## Auto Lock (세슘 편광 분광 자동 락)
+
+사이드 메뉴 **Auto Lock**은 온도·PZT·전류를 바꿔 Cs D2 F=4→F'=5를 찾아 락하고, 풀리면 다시 락합니다. **온도·전류·PZT 전압·스윕 폭의 최소·최대값을 모두 입력하고 [적용]하지 않으면 시작되지 않으며**, 장비에 쓰기 직전에도 한계를 다시 확인합니다. PID 설정은 바꾸지 않습니다. 자세한 내용은 [자동 락](Docs/자동락_2026-12-27.md)을 참고하세요.
+
 ## 파장계 (HighFinesse WS/6)
 
 사이드 메뉴 **Wavemeter**에서 WLM 주 화면의 설정(Result unit, Range, Pulse, Precision, Exposure, Interval, Autocalibration, Average)을 조작합니다. **Start**를 누르면 측정을 시작하고 **WLM LongTerm graph** 창이 별도 창으로 열립니다. 레이저 제어 창과 나란히 파장이나 주파수 추세를 볼 수 있습니다. 상단 바에도 WLM 현재 값이 표시됩니다.
@@ -50,3 +54,4 @@ dotnet run --project "Tests/DLWC Duo.Tests.csproj"
 - [연결 경고·다중 레이저·그래프 및 추가 버그 수정](Docs/업데이트_2026-09-30.md)
 - [파장계(WS/6) 연동 · LongTerm 창](Docs/파장계_WLM_연동.md)
 - [튜닝 계수 교정 · 데모 모드 · LongTerm 기본 단위](Docs/튜닝계수_교정_데모모드_2026-10-01.md)
+- [Cs 편광 분광 자동 락](Docs/자동락_2026-12-27.md)

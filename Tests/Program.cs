@@ -55,6 +55,8 @@ internal static class RegressionTests
             if (args.Contains("--access")) return 0;
             CalibrationTests.Run();
             if (args.Contains("--calibration")) return 0;
+            await AutoLockTests.RunAsync();
+            if (args.Contains("--autolock")) return 0;
             var sim = new DlcSim.Sim();
             new Thread(sim.Physics) { IsBackground = true }.Start();
             using var command = Listen(sim.ServeCommand);
